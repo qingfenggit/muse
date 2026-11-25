@@ -1,0 +1,20 @@
+{
+  "name": "mygw-xhttp-tunnel-a9b8169683d3",
+  "hostname": "mygw-xhttp-tunnel-a9b8169683d3.ad.us.ci",
+  "tunnel_id": "0897b721-3334-4d54-adb9-bef87d62edce",
+  "zone_id": "666cb75d598cdcc1d332db79ba846401",
+  "account_id": "ebf08709635d85569b2a203a74ee8ae0",
+  "service": "http://127.0.0.1:60423",
+  "config_src": "cloudflare",
+  "connector_log": "XHTTP-EVIDENCE/named-tunnel/cloudflared.log",
+  "connector_stopped": true,
+  "dns_record_id": "0bb7fa306a03bc836401b694bf5ce117",
+  "dns_record_deleted": true,
+  "tunnel_deleted": true,
+  "cleanup_errors": [],
+  "connector_started": true,
+  "edge_ips": [
+    "104.21.5.43",
+    "172.67.132.243"
+  ]
+}

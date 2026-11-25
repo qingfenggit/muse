@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "id": "0bb7fa306a03bc836401b694bf5ce117",
+  "type": "CNAME",
+  "name": "mygw-xhttp-tunnel-a9b8169683d3.ad.us.ci",
+  "content": "0897b721-3334-4d54-adb9-bef87d62edce.cfargotunnel.com",
+  "proxied": true,
+  "deleted_after_test": true
+}

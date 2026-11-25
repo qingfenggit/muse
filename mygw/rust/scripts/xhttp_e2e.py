@@ -49,8 +49,10 @@ def cloudflare_api(method, path, body=None, raw_body=None, content_type="applica
             result = json.load(response)
     except urllib.error.HTTPError as error:
         result = json.load(error)
-        raise RuntimeError(f"Cloudflare API {method} {path}: HTTP {error.code}, {result.get('errors', [])}") from None
-    require(result.get("success"), f"Cloudflare API {method} {path}: {result.get('errors', [])}")
+        message = f"Cloudflare API {method} {path}: HTTP {error.code}, {result.get('errors', [])}"
+        raise RuntimeError(message.replace(secret, "[REDACTED]")) from None
+    message = f"Cloudflare API {method} {path}: {result.get('errors', [])}"
+    require(result.get("success"), message.replace(secret, "[REDACTED]"))
     return result.get("result")
 
 
@@ -302,8 +304,38 @@ def child(command, log_path, environment=None):
                     process.wait(timeout=5)
 
 
-def curl(url, socks_port=None, data=None, retries=0, resolve=None, headers_path=None, extra_headers=()):
-    command = ["curl", "--silent", "--show-error", "--fail", "--noproxy", "", "--max-time", "45", "--connect-timeout", "15"]
+@contextlib.contextmanager
+def cloudflared_child(command, log_path, secret):
+    redactions = {secret.encode(), urllib.parse.quote(secret).encode()}
+    with log_path.open("w") as logfile:
+        process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+
+        def copy_output():
+            for line in process.stdout:
+                for value in redactions:
+                    line = line.replace(value, b"[REDACTED]")
+                logfile.write(line.decode(errors="replace"))
+                logfile.flush()
+
+        reader = threading.Thread(target=copy_output, daemon=True)
+        reader.start()
+        try:
+            yield process
+        finally:
+            if process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait(timeout=5)
+            reader.join(timeout=5)
+            if process.stdout:
+                process.stdout.close()
+
+
+def curl(url, socks_port=None, data=None, retries=0, resolve=None, headers_path=None, extra_headers=(), max_time=45):
+    command = ["curl", "--silent", "--show-error", "--fail", "--noproxy", "", "--max-time", str(max_time), "--connect-timeout", "15"]
     if socks_port is not None:
         command += ["--proxy", f"socks5h://127.0.0.1:{socks_port}"]
     if resolve is not None:
@@ -316,12 +348,205 @@ def curl(url, socks_port=None, data=None, retries=0, resolve=None, headers_path=
         command += ["--data-binary", "@-", "--header", "Content-Type: application/octet-stream"]
     command.append(url)
     for attempt in range(retries + 1):
-        completed = subprocess.run(command, input=data, capture_output=True, timeout=50)
+        completed = subprocess.run(command, input=data, capture_output=True, timeout=max_time + 5)
         if completed.returncode == 0:
             return completed.stdout
         if attempt == retries:
             raise RuntimeError(f"curl {url}: {completed.stderr.decode().strip()}")
         time.sleep(1)
+
+
+def sse_probe(hostname, evidence_path, user, origin_port, resolve=None):
+    session_id = uuid.uuid4().hex
+    request = (
+        b"\x00"
+        + uuid.UUID(user).bytes
+        + b"\x00\x01"
+        + struct.pack("!H", origin_port)
+        + b"\x01\x7f\x00\x00\x01"
+        + f"GET /whoami?xhttp-sse-probe={session_id} HTTP/1.1\r\nHost: {hostname}\r\nConnection: close\r\n\r\n".encode()
+    )
+    base_url = f"https://{hostname}/xhttp/{session_id}"
+    curl(f"{base_url}/0", data=request, resolve=resolve, max_time=20)
+    response_body = curl(base_url, resolve=resolve, headers_path=evidence_path, max_time=20)
+    headers = evidence_path.read_text(errors="replace")
+    require("content-type: text/event-stream" in headers.lower(), f"missing SSE response header; captured headers at {evidence_path}")
+    require(b'"peer": "127.0.0.1"' in response_body, "SSE probe did not receive the tunneled origin response")
+    return {
+        "url": base_url,
+        "content_type": "text/event-stream",
+        "response_bytes": len(response_body),
+        "tunneled_origin_response": True,
+        "header_evidence": str(evidence_path),
+    }
+
+
+def wait_for_tunnel_dns(hostname, evidence_path):
+    attempts = []
+    addresses = []
+    for attempt in range(3):
+        response = curl(
+            f"https://cloudflare-dns.com/dns-query?name={urllib.parse.quote(hostname)}&type=A",
+            retries=0,
+            extra_headers=["accept: application/dns-json"],
+        )
+        dns = json.loads(response)
+        attempts.append(dns)
+        addresses = [answer["data"] for answer in dns.get("Answer", []) if answer.get("type") == 1]
+        if addresses:
+            break
+        if attempt < 2:
+            time.sleep(20)
+    evidence_path.write_text(json.dumps(attempts, indent=2) + "\n")
+    require(bool(addresses), f"Cloudflare DoH returned no A record after {len(attempts)} checks; see {evidence_path}")
+    return addresses
+
+
+@contextlib.contextmanager
+def named_tunnel(args, gateway_port, sse_user, origin_port):
+    zones = cloudflare_api("GET", "zones?" + urllib.parse.urlencode({"name": args.tunnel_zone, "status": "active"}))
+    require(len(zones) == 1, "expected one active Cloudflare zone for the named tunnel")
+    zone = zones[0]
+    account_id = zone["account"]["id"]
+    suffix = uuid.uuid4().hex[:12]
+    name = "mygw-xhttp-tunnel-" + suffix
+    hostname = f"{name}.{args.tunnel_zone}"
+    tunnel_path = f"accounts/{account_id}/cfd_tunnel"
+    tunnel = None
+    dns_record = None
+    connector_process = None
+    connector_stopped = False
+    metadata = {
+        "name": name,
+        "hostname": hostname,
+        "tunnel_id": None,
+        "zone_id": zone["id"],
+        "account_id": account_id,
+        "service": f"http://127.0.0.1:{gateway_port}",
+        "config_src": "cloudflare",
+        "connector_log": str(args.evidence / "cloudflared.log"),
+        "connector_stopped": False,
+        "dns_record_id": None,
+        "dns_record_deleted": False,
+        "tunnel_deleted": False,
+        "cleanup_errors": [],
+    }
+    events_path = args.evidence / "tunnel-lifecycle.jsonl"
+
+    def record(event, **details):
+        entry = {"time_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(), "event": event, **details}
+        with events_path.open("a") as events_file:
+            events_file.write(json.dumps(entry) + "\n")
+
+    try:
+        tunnel = cloudflare_api("POST", tunnel_path, {"name": name, "config_src": "cloudflare"})
+        metadata["tunnel_id"] = tunnel["id"]
+        record("tunnel_created", tunnel_id=tunnel["id"], name=name, config_src="cloudflare", success=True)
+        (args.evidence / "tunnel-created.json").write_text(json.dumps({
+            "success": True,
+            "id": tunnel["id"],
+            "name": name,
+            "created_at": tunnel.get("created_at"),
+            "config_src": "cloudflare",
+            "credential_material_saved": False,
+        }, indent=2) + "\n")
+
+        token_result = cloudflare_api("GET", f"{tunnel_path}/{tunnel['id']}/token")
+        tunnel_token = token_result.get("token") if isinstance(token_result, dict) else token_result
+        require(isinstance(tunnel_token, str) and bool(tunnel_token), "Cloudflare returned no connector token")
+        cloudflare_api("PUT", f"{tunnel_path}/{tunnel['id']}/configurations", {
+            "config": {
+                "ingress": [
+                    {"hostname": hostname, "service": metadata["service"]},
+                    {"service": "http_status:404"},
+                ]
+            }
+        })
+        record("tunnel_configured", hostname=hostname, service=metadata["service"], ingress_catch_all="http_status:404", success=True)
+
+        dns_record = cloudflare_api("POST", f"zones/{zone['id']}/dns_records", {
+            "type": "CNAME",
+            "name": hostname,
+            "content": tunnel["id"] + ".cfargotunnel.com",
+            "proxied": True,
+            "ttl": 1,
+        })
+        metadata["dns_record_id"] = dns_record["id"]
+        record("dns_created", record_id=dns_record["id"], type="CNAME", name=hostname, content=tunnel["id"] + ".cfargotunnel.com", proxied=True, success=True)
+        (args.evidence / "dns-record-created.json").write_text(json.dumps({
+            "success": True,
+            "id": dns_record["id"],
+            "type": dns_record["type"],
+            "name": dns_record["name"],
+            "content": dns_record["content"],
+            "proxied": dns_record["proxied"],
+            "deleted_after_test": False,
+        }, indent=2) + "\n")
+
+        command = [args.cloudflared, "tunnel", "run", "--token", tunnel_token]
+        with cloudflared_child(command, args.evidence / "cloudflared.log", tunnel_token) as connector_process:
+            metadata["connector_started"] = True
+            record("connector_started", executable=args.cloudflared, process_id=connector_process.pid, token_saved=False)
+            addresses = wait_for_tunnel_dns(hostname, args.evidence / "dns-resolution.json")
+            metadata["edge_ips"] = addresses
+            (args.evidence / "tunnel-created.json").write_text(json.dumps({
+                "success": True,
+                "id": tunnel["id"],
+                "name": name,
+                "created_at": tunnel.get("created_at"),
+                "config_src": "cloudflare",
+                "credential_material_saved": False,
+                "edge_ips": addresses,
+            }, indent=2) + "\n")
+            tls_error = None
+            for attempt in range(3):
+                try:
+                    curl(f"https://{hostname}/", retries=0, resolve=f"{hostname}:443:{addresses[0]}", headers_path=args.evidence / "tunnel-edge-response-headers.txt")
+                    tls_error = None
+                    break
+                except Exception as error:
+                    tls_error = error
+                    if attempt < 2:
+                        time.sleep(20)
+            require(tls_error is None, f"Tunnel HTTPS edge did not become ready after 3 checks: {tls_error}")
+            metadata["sse_probe"] = sse_probe(
+                hostname,
+                args.evidence / "sse-response-headers.txt",
+                sse_user,
+                origin_port,
+                f"{hostname}:443:{addresses[0]}",
+            )
+            endpoint = {"host": hostname, "port": 443, "tls": True, "label": "named-tunnel", "ips": addresses}
+            yield hostname, endpoint, metadata
+    finally:
+        if connector_process is not None:
+            connector_stopped = connector_process.poll() is not None
+            metadata["connector_stopped"] = connector_stopped
+            record("connector_stopped", process_exit_code=connector_process.poll(), success=connector_stopped)
+            if not connector_stopped:
+                metadata["cleanup_errors"].append("cloudflared connector process did not stop")
+        if dns_record is not None:
+            try:
+                cloudflare_api("DELETE", f"zones/{zone['id']}/dns_records/{dns_record['id']}")
+                metadata["dns_record_deleted"] = True
+                record("dns_deleted", record_id=dns_record["id"], success=True)
+            except Exception as error:
+                metadata["cleanup_errors"].append(f"DNS delete failed: {error}")
+                record("dns_delete_failed", record_id=dns_record["id"], error=str(error))
+        if tunnel is not None:
+            try:
+                cloudflare_api("DELETE", f"{tunnel_path}/{tunnel['id']}")
+                metadata["tunnel_deleted"] = True
+                record("tunnel_deleted", tunnel_id=tunnel["id"], success=True)
+            except Exception as error:
+                metadata["cleanup_errors"].append(f"Tunnel delete failed: {error}")
+                record("tunnel_delete_failed", tunnel_id=tunnel["id"], error=str(error))
+        (args.evidence / "tunnel-cleanup.json").write_text(json.dumps(metadata, indent=2) + "\n")
+        if dns_record is not None and metadata["dns_record_deleted"]:
+            dns_evidence = json.loads((args.evidence / "dns-record-created.json").read_text())
+            dns_evidence["deleted_after_test"] = True
+            (args.evidence / "dns-record-created.json").write_text(json.dumps(dns_evidence, indent=2) + "\n")
+        require(not metadata["cleanup_errors"], "named Tunnel cleanup failed: " + str(metadata["cleanup_errors"]))
 
 
 def xray_config(protocol, socks_port, endpoint, user, password, route_query):
@@ -400,6 +625,8 @@ def run_case(args, stack, temporary, endpoint, protocol, route, route_query, ori
 
 
 def run(args):
+    if args.named_tunnel and args.evidence == pathlib.Path(__file__).resolve().parents[2] / "XHTTP-EVIDENCE":
+        args.evidence = args.evidence / "named-tunnel"
     args.evidence.mkdir(parents=True, exist_ok=True)
     result = {"started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(), "cases": [], "no_sse_header": args.no_sse_header}
     result["xray_version"] = subprocess.check_output([args.xray, "version"], text=True).strip()
@@ -408,8 +635,15 @@ def run(args):
         args.origin_ip = result["public_ip"]
     print(json.dumps({"public_ip": result["public_ip"], "xray_version": result["xray_version"]}), flush=True)
     try:
+        require(not (args.cloudflare and args.named_tunnel), "choose either --cloudflare or --named-tunnel")
         require(not args.cloudflare or bool(args.worker_zone), "--cloudflare requires --worker-zone with an authorized test zone")
         require(not args.worker_zone or args.cloudflare, "--worker-zone requires --cloudflare")
+        require(not args.named_tunnel or bool(args.tunnel_zone), "--named-tunnel requires --tunnel-zone")
+        require(not args.tunnel_zone or args.named_tunnel, "--tunnel-zone requires --named-tunnel")
+        require(not (args.named_tunnel and args.no_sse_header), "named Tunnel verification requires the SSE response header")
+        if args.named_tunnel:
+            require(bool(os.environ.get("CLOUDFLARE_API_TOKEN")), "CLOUDFLARE_API_TOKEN is required for a named tunnel")
+            require(pathlib.Path(args.cloudflared).is_file(), f"cloudflared executable not found: {args.cloudflared}")
         with contextlib.ExitStack() as stack:
             temporary = pathlib.Path(stack.enter_context(tempfile.TemporaryDirectory(prefix="mygw-xhttp-e2e-")))
             origin_port = stack.enter_context(running_server(http.server.ThreadingHTTPServer, Origin))
@@ -476,6 +710,24 @@ def run(args):
                     for route in args.routes:
                         with contextlib.ExitStack() as case_stack:
                             result["cases"].append(run_case(args, case_stack, temporary, endpoint, protocol, route, routes[route], origin_port, echo_port, user, password, result["public_ip"]))
+            if args.named_tunnel:
+                hostname, endpoint, tunnel_info = stack.enter_context(named_tunnel(args, gateway_port, user, origin_port))
+                result["named_tunnel"] = {
+                    "type": "Cloudflare named Tunnel with remotely managed hostname ingress",
+                    "url": f"https://{hostname}",
+                    "edge_transport": "HTTP/2 TLS with certificate validation",
+                    "origin_transport": "cloudflared to local HTTP gateway",
+                    "temporary": True,
+                    "resources": tunnel_info,
+                    "dns_resolution": "Cloudflare DoH A answers pinned in each disposable Xray process; curl uses --resolve.",
+                }
+                print(json.dumps({"named_tunnel": result["named_tunnel"]}), flush=True)
+                for protocol in args.protocols:
+                    for route in args.routes:
+                        with contextlib.ExitStack() as case_stack:
+                            result["cases"].append(run_case(args, case_stack, temporary, endpoint, protocol, route, routes[route], origin_port, echo_port, user, password, result["public_ip"]))
+                expected_cases = len(args.protocols) * len(args.routes)
+                require(len(result["cases"]) == expected_cases, f"expected {expected_cases} named Tunnel cases; got {len(result['cases'])}")
             result["route_events"] = ROUTE_EVENTS
             result["passed"] = True
     except Exception as error:
@@ -489,10 +741,13 @@ def run(args):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Xray packet-up interoperability and optional isolated Cloudflare CDN domain with streaming Worker reverse proxy.")
+    parser = argparse.ArgumentParser(description="Xray packet-up interoperability with optional isolated Cloudflare Worker or named Tunnel verification.")
     parser.add_argument("--binary", type=pathlib.Path, default=pathlib.Path(__file__).resolve().parents[1] / "target/debug/mygw")
     parser.add_argument("--xray", default=shutil.which("xray") or "/tmp/xray")
     parser.add_argument("--cloudflare", action="store_true")
+    parser.add_argument("--named-tunnel", action="store_true", help="Create, test, and delete a temporary Cloudflare named Tunnel")
+    parser.add_argument("--tunnel-zone", help="Active Cloudflare zone for the temporary Tunnel hostname")
+    parser.add_argument("--cloudflared", default=shutil.which("cloudflared") or "/usr/local/bin/cloudflared")
     parser.add_argument("--skip-local", action="store_true")
     parser.add_argument("--no-sse-header", action="store_true")
     parser.add_argument("--origin-ip")
@@ -501,4 +756,14 @@ if __name__ == "__main__":
     parser.add_argument("--protocols", nargs="+", choices=["vless", "trojan"], default=["vless", "trojan"])
     parser.add_argument("--routes", nargs="+", choices=["direct", "http", "socks5", "proxyip"], default=["direct", "http", "socks5", "proxyip"])
     parser.add_argument("--evidence", type=pathlib.Path, default=pathlib.Path(__file__).resolve().parents[2] / "XHTTP-EVIDENCE")
-    run(parser.parse_args())
+    arguments = parser.parse_args()
+    try:
+        run(arguments)
+    except Exception as error:
+        if arguments.named_tunnel:
+            print(f"TUNNEL-VERDICT: FAIL - {error}", flush=True)
+            raise SystemExit(1) from None
+        raise
+    else:
+        if arguments.named_tunnel:
+            print("TUNNEL-VERDICT: PASS", flush=True)

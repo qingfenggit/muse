@@ -1,0 +1,12 @@
+HTTP/2 200 
+date: Wed, 25 Nov 2026 05:40:45 GMT
+content-type: text/event-stream
+cache-control: no-store, no-transform
+x-padding: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=dl0sEnYkJJqQrvXIrIpUSC9rS%2BQHyNOIfDhdDXp3IfeP9ID0wCITsz2xUMvlwIdTjpEDjqN620ahzZ3VWH7ohpYQMMtU7%2BQOq8J%2BviGdMZ1THT3ZLZh%2FOkm71naCpw7cpyU%2B%2FsF1czoQsHjDPwupJboq458GbWhKYzk%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a5fe52094d7d5ff9-SIN
+alt-svc: h3=":443"; ma=86400
+

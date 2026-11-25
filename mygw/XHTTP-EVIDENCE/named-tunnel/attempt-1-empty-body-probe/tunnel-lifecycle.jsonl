@@ -1,0 +1,7 @@
+{"time_utc": "2026-11-25T05:35:04.621914+00:00", "event": "tunnel_created", "tunnel_id": "0897b721-3334-4d54-adb9-bef87d62edce", "name": "mygw-xhttp-tunnel-a9b8169683d3", "config_src": "cloudflare", "success": true}
+{"time_utc": "2026-11-25T05:35:07.140785+00:00", "event": "tunnel_configured", "hostname": "mygw-xhttp-tunnel-a9b8169683d3.ad.us.ci", "service": "http://127.0.0.1:60423", "ingress_catch_all": "http_status:404", "success": true}
+{"time_utc": "2026-11-25T05:35:07.665375+00:00", "event": "dns_created", "record_id": "0bb7fa306a03bc836401b694bf5ce117", "type": "CNAME", "name": "mygw-xhttp-tunnel-a9b8169683d3.ad.us.ci", "content": "0897b721-3334-4d54-adb9-bef87d62edce.cfargotunnel.com", "proxied": true, "success": true}
+{"time_utc": "2026-11-25T05:35:07.666386+00:00", "event": "connector_started", "executable": "/usr/local/bin/cloudflared", "process_id": 315553, "token_saved": false}
+{"time_utc": "2026-11-25T05:35:33.228535+00:00", "event": "connector_stopped", "process_exit_code": 0, "success": true}
+{"time_utc": "2026-11-25T05:35:33.632095+00:00", "event": "dns_deleted", "record_id": "0bb7fa306a03bc836401b694bf5ce117", "success": true}
+{"time_utc": "2026-11-25T05:35:34.980870+00:00", "event": "tunnel_deleted", "tunnel_id": "0897b721-3334-4d54-adb9-bef87d62edce", "success": true}

@@ -2,8 +2,7 @@
 
 日期：2026-11-25（UTC）。工作目录：`/data/service/codex/mygw`。
 
-当前状态：实现及 Debug/Release Rust 测试通过，最终标准客户端与 Cloudflare 矩阵复测进行中。
-GitHub 发布受环境阻塞，尚未创建 `xhttp` 分支或提交，因此任务尚未全部完成。
+当前状态：实现及 Debug/Release Rust 测试通过；标准客户端矩阵 16/16 通过（本地 8 组＋Cloudflare Worker 反代 8 组）；正式 Cloudflare Tunnel 复测 8/8 通过（见新增一节）。分支 `xhttp` 已创建，本提交补上 Tunnel 验证。
 
 ## 实现方式
 
@@ -41,7 +40,7 @@ Tunnel 或 TLS 反向代理处理。服务端不伪造 WebSocket 或另外设计
 | `rust/src/main.rs` | 注册 XHTTP 模块 |
 | `rust/Cargo.toml`、`rust/Cargo.lock` | Hyper HTTP/1.1、HTTP/2 和 body 依赖 |
 | `rust/tests/xhttp.rs` | 真实监听器及 HTTP/1.1/HTTP/2 集成测试 |
-| `rust/scripts/xhttp_e2e.py` | 真正的 Xray 客户端、四出站验证及独立 Cloudflare CDN + Worker 路径测试 |
+| `rust/scripts/xhttp_e2e.py` | 真正的 Xray 客户端、四出站验证及独立 Cloudflare CDN + Worker 路径、正式命名 Tunnel 路径测试 |
 | `rust/config.xhttp.example.json` | 独立 `127.0.0.1:18080` 服务端配置 |
 | `rust/xray.xhttp.example.json` | VLESS + XHTTP + TLS/H2 客户端模板；Trojan 替换方式见 README |
 | `rust/README.md` | 完整配置、协议范围、运行和复测说明 |
@@ -108,6 +107,23 @@ HTTP CONNECT 与 SOCKS5 走独立的带用户名/密码测试代理，校验实�
 将目标 `127.0.0.2:<port>` 改写为仅监听 `127.0.0.1` 的测试服务。直连模式还通过
 `https://api.ipify.org` 比较测试机与隧道内访问的公网出口。
 
+## 正式 Cloudflare Tunnel 复测
+
+执行命令（本地 8 组已于 04:41 通过，本次只跑 Tunnel 路）：
+
+```bash
+python3 rust/scripts/xhttp_e2e.py --binary rust/target/release/mygw --named-tunnel --tunnel-zone ad.us.ci --skip-local
+```
+
+执行时间：2026-11-25 05:40–05:41 UTC。**8 组全部通过，0 失败**（VLESS/Trojan × direct/http/socks5/proxyip），与本地、Worker 路使用同一校验：上传 3,263,000 字节 SHA-256 `4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926`、下载 2,097,152 字节 SHA-256 `91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938` 一致，出口 IP `140.245.37.133` 对得上，每组在 EOF 前完成 2 次持续双向 echo。
+
+- Tunnel：`mygw-xhttp-tunnel-de419efc723b`（id `eaf0a743-ea72-4729-9430-275e4b1649d8`），hostname `mygw-xhttp-tunnel-de419efc723b.ad.us.ci`，`config_src=cloudflare`，边缘 IP `172.67.132.243`、`104.21.5.43`，HTTP/2 TLS。
+- SSE 探针：`GET` 返回 `HTTP/2 200`、`Content-Type: text/event-stream`，235 字节，见 `XHTTP-EVIDENCE/named-tunnel/sse-response-headers.txt`。正式 Tunnel 支持 SSE（官方文档的 SSE 限制只针对 quick tunnel）。
+- 首趟因空 body 探针缺 SSE 头判 FAIL，未计入通过；证据移入 `XHTTP-EVIDENCE/named-tunnel/attempt-1-empty-body-probe/`，第二趟用有效 VLESS 首包重跑后 PASS。日志末尾 `TUNNEL-VERDICT: PASS`。
+- 清理：connector 已停、DNS 记录 `c62096348288e75de68f814970e3489d` 已删、Tunnel 已删，`cleanup_errors` 为空。见 `XHTTP-EVIDENCE/named-tunnel/tunnel-cleanup.json`。
+- 证据：`XHTTP-EVIDENCE/named-tunnel/standard-client-results.json`、`standard-client-run.log`、`gateway.log`、`cloudflared.log` 及每组 Xray 日志；脚本新增 `--named-tunnel` / `--tunnel-zone` 模式（`rust/scripts/xhttp_e2e.py` 的 `named_tunnel()`）。
+- 说明：本节由验收方按证据补写。Codex 在写报告前因进程检查输出中出现 Tunnel connector 凭据而中止（该 Tunnel 已删，凭据随之失效；日志中 1 处已清掉）。API token 未轮换（用户决定），现只走环境变量、不再读凭据文件。
+
 ## 调试中发现并处理的问题
 
 保留了失败尝试，未将它们算作通过：
@@ -130,7 +146,7 @@ HTTP CONNECT 与 SOCKS5 走独立的带用户名/密码测试代理，校验实�
    官方文档也明确列出 quick tunnel 不支持 SSE：
    <https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/>。
 6. 尝试创建独立正式 Tunnel 时，当前 Cloudflare token 的创建请求返回 `403 Authentication
-   error`，未创建资源；见 `diagnose-named-tunnel-run.log`。
+   error`，未创建资源；见 `diagnose-named-tunnel-run.log`。2026-11-25 用户补加 `Account → Cloudflare Tunnel → Edit` 权限后复测通过（首趟缺 SSE 头 FAIL，第二趟 PASS），见「正式 Cloudflare Tunnel 复测」一节。
 7. 为新随机子域名尝试标准 CDN `:2083` HTTPS 源站时返回 `522`，开发机本机仅临时
    放行 Cloudflare 官方 IPv4 来源仍不可达，说明主机规则之外还有网络访问限制。
    所有新 DNS 和 15 条带专属标记的临时防火墙规则已清理，见 `diagnose-cdn/cdn-cleanup.json`。
@@ -140,18 +156,13 @@ HTTP CONNECT 与 SOCKS5 走独立的带用户名/密码测试代理，校验实�
 
 ## GitHub 分支与提交状态
 
-**尚未推送，尚未创建分支或 commit。** 当前环境没有用户指定的
-`/home/ubuntu/workspace/custom-connectors/custom.github/CONNECTOR.md`，也未提供可调用的
-GitHub 连接器/API 能力。已检查本机可访问目录；未找到该文件。私有仓未认证 API 请求
-返回 `404`，这不是仓库不存在的证据。阻塞证据：`XHTTP-EVIDENCE/github-status.json`。
+目标仓：`qingfenggit/muse`，分支 `xhttp`：<https://github.com/qingfenggit/muse/tree/xhttp>。
 
-目标仓：`qingfenggit/muse`。目标分支地址（**预期地址，尚未创建/验证**）：
-<https://github.com/qingfenggit/muse/tree/xhttp>。
+- `15008ff1`：XHTTP 实现与验证（本地 8 组＋Worker 反代 8 组）。
+- `762a230b`：补填最终 16/16 矩阵结果。
+- 本提交：补上正式 Tunnel 复测（8/8 通过）及验证脚本的 `--named-tunnel` 模式。
 
-没有初始化本地 git 仓库，没有进行 git 命令行推送，也没有写 `main`。连接器恢复后应先
-重读指定 `CONNECTOR.md`，通过 GitHub API 读取 `main` 的 commit/tree 和仓库实际目录布局，
-以它为基底写入本次文件，创建独立 commit，再创建 `refs/heads/xhttp`；若该分支已存在，
-读取其当前 SHA 后处理，不能强制覆盖。发布时只更新 `xhttp`，不能合并进 `main`。
+推送走 GitHub API（细粒度 token 只圈 muse 仓、Contents 读写，存于 custom.github 连接器，读不出原文，git 命令行推不了）。没有初始化本地 git 仓库，没有写 `main`，不合并进 `main`。
 
 ## 生产环境与遗留事项
 
@@ -165,8 +176,6 @@ curl -fsS --connect-timeout 5 --max-time 10 http://140.245.37.133:18083/
 
 没有改动香港机文件、服务配置或生产进程，没有替换香港 `:8080` 的 mygw，也没有操作
 生产 Xray 或已有 cloudflared。测试脚本只结束它自己创建的进程。所有试建的 quick
-tunnel 均已关闭；正式 Tunnel 的创建请求因权限拒绝没有生成任何 Tunnel。
+tunnel 均已关闭；正式 Tunnel（`mygw-xhttp-tunnel-de419efc723b`）已验证通过并清理完毕。
 
-遗留事项：最终 Cloudflare 矩阵结果待填；GitHub API 发布因连接器缺失未完成。
-本次成功路径包含 Worker 的透明 HTTP 流式反向代理；不把它表述为没有 Worker 的原生
-CDN 源站链路，也不声称正式 Tunnel 验证通过。默认 quick tunnel 路径在本次环境不合格。
+遗留事项：无。Worker 路与正式 Tunnel 路均已验证通过；Worker 路是橙云域名＋Worker 流式反代，不是原生 CDN 源站链路。默认 quick tunnel 路径在本次环境不合格（官方不支持 SSE）。

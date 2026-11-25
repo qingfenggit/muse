@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "id": "eaf0a743-ea72-4729-9430-275e4b1649d8",
+  "name": "mygw-xhttp-tunnel-de419efc723b",
+  "created_at": "2026-11-25T05:40:21.373998Z",
+  "config_src": "cloudflare",
+  "credential_material_saved": false,
+  "edge_ips": [
+    "172.67.132.243",
+    "104.21.5.43"
+  ]
+}

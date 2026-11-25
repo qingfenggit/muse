@@ -1,0 +1,27 @@
+{
+  "name": "mygw-xhttp-tunnel-de419efc723b",
+  "hostname": "mygw-xhttp-tunnel-de419efc723b.ad.us.ci",
+  "tunnel_id": "eaf0a743-ea72-4729-9430-275e4b1649d8",
+  "zone_id": "666cb75d598cdcc1d332db79ba846401",
+  "account_id": "ebf08709635d85569b2a203a74ee8ae0",
+  "service": "http://127.0.0.1:53287",
+  "config_src": "cloudflare",
+  "connector_log": "XHTTP-EVIDENCE/named-tunnel/cloudflared.log",
+  "connector_stopped": true,
+  "dns_record_id": "c62096348288e75de68f814970e3489d",
+  "dns_record_deleted": true,
+  "tunnel_deleted": true,
+  "cleanup_errors": [],
+  "connector_started": true,
+  "edge_ips": [
+    "172.67.132.243",
+    "104.21.5.43"
+  ],
+  "sse_probe": {
+    "url": "https://mygw-xhttp-tunnel-de419efc723b.ad.us.ci/xhttp/d4a61a1c93264df4b5649dfeeee41480",
+    "content_type": "text/event-stream",
+    "response_bytes": 235,
+    "tunneled_origin_response": true,
+    "header_evidence": "XHTTP-EVIDENCE/named-tunnel/sse-response-headers.txt"
+  }
+}

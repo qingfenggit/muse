@@ -1,0 +1,47 @@
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+A unified platform for anti-censorship.
+2026/11/25 05:41:16.331440 [Info] infra/conf/serial: Reading config: &{Name:/tmp/mygw-xhttp-e2e-v_js1und/named-tunnel-trojan-direct.json Format:json}
+2026/11/25 05:41:16.332455 [Warning] common/errors: The feature Trojan (with no Flow, etc.) is deprecated, not recommended for using and might be removed. Please migrate to VLESS with Flow & Seed as soon as possible.
+2026/11/25 05:41:16.332733 [Debug] app/log: Logger started
+2026/11/25 05:41:16.334587 [Info] app/dns: DNS: created localhost client
+2026/11/25 05:41:16.336671 [Debug] app/proxyman/inbound: creating stream worker on 127.0.0.1:48701
+2026/11/25 05:41:16.336754 [Info] transport/internet/tcp: listening tcp on 127.0.0.1:48701
+2026/11/25 05:41:16.336919 [Warning] core: Xray 26.11.9 started
+2026/11/25 05:41:16.368767 [Info] [1707398588] proxy/socks: Connection closed immediately, likely health check connection
+2026/11/25 05:41:16.368929 [Info] [2266576537] proxy/socks: TCP Connect request to tcp:127.0.0.1:45039
+2026/11/25 05:41:16.368936 [Info] [2266576537] app/dispatcher: default route for tcp:127.0.0.1:45039
+2026/11/25 05:41:16.369045 from tcp:127.0.0.1:59066 accepted tcp:127.0.0.1:45039
+2026/11/25 05:41:16.369159 [Debug] [2266576537] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/11/25 05:41:16.370572 [Info] [2266576537] transport/internet/splithttp: XHTTP is dialing to tcp:mygw-xhttp-tunnel-de419efc723b.ad.us.ci:443, mode packet-up, HTTP version 2, host mygw-xhttp-tunnel-de419efc723b.ad.us.ci
+2026/11/25 05:41:16.370754 [Info] app/dns: returning 2 IP(s) for domain mygw-xhttp-tunnel-de419efc723b.ad.us.ci -> [172.67.132.243 104.21.5.43]
+2026/11/25 05:41:16.370772 [Info] [2266576537] transport/internet: replace destination with tcp:104.21.5.43:443
+2026/11/25 05:41:16.370775 [Debug] [2266576537] transport/internet: dialing to tcp:104.21.5.43:443
+2026/11/25 05:41:16.402620 [Info] [2266576537] proxy/trojan: tunneling request to tcp:127.0.0.1:45039 via mygw-xhttp-tunnel-de419efc723b.ad.us.ci:443
+2026/11/25 05:41:16.469545 [Info] [3228106409] proxy/socks: TCP Connect request to tcp:127.0.0.1:46201
+2026/11/25 05:41:16.469567 [Info] [3228106409] app/dispatcher: default route for tcp:127.0.0.1:46201
+2026/11/25 05:41:16.469573 [Debug] [3228106409] transport/internet/splithttp: XMUX: creating xmuxClient because maxConnections was not hit, xmuxClients = 1
+2026/11/25 05:41:16.469597 from tcp:127.0.0.1:59082 accepted tcp:127.0.0.1:46201
+2026/11/25 05:41:16.469618 [Info] [3228106409] transport/internet/splithttp: XHTTP is dialing to tcp:mygw-xhttp-tunnel-de419efc723b.ad.us.ci:443, mode packet-up, HTTP version 2, host mygw-xhttp-tunnel-de419efc723b.ad.us.ci
+2026/11/25 05:41:16.469805 [Info] app/dns: returning 2 IP(s) for domain mygw-xhttp-tunnel-de419efc723b.ad.us.ci -> [172.67.132.243 104.21.5.43]
+2026/11/25 05:41:16.469811 [Info] [3228106409] transport/internet: replace destination with tcp:104.21.5.43:443
+2026/11/25 05:41:16.469814 [Debug] [3228106409] transport/internet: dialing to tcp:104.21.5.43:443
+2026/11/25 05:41:16.495175 [Info] [3228106409] proxy/trojan: tunneling request to tcp:127.0.0.1:46201 via mygw-xhttp-tunnel-de419efc723b.ad.us.ci:443
+2026/11/25 05:41:16.555812 [Info] [3777385149] proxy/socks: TCP Connect request to tcp:127.0.0.1:46201
+2026/11/25 05:41:16.555834 [Info] [3777385149] app/dispatcher: default route for tcp:127.0.0.1:46201
+2026/11/25 05:41:16.555839 [Debug] [3777385149] transport/internet/splithttp: XMUX: creating xmuxClient because maxConnections was not hit, xmuxClients = 2
+2026/11/25 05:41:16.555845 [Info] [3777385149] transport/internet/splithttp: XHTTP is dialing to tcp:mygw-xhttp-tunnel-de419efc723b.ad.us.ci:443, mode packet-up, HTTP version 2, host mygw-xhttp-tunnel-de419efc723b.ad.us.ci
+2026/11/25 05:41:16.555877 from tcp:127.0.0.1:59092 accepted tcp:127.0.0.1:46201
+2026/11/25 05:41:16.556033 [Info] app/dns: returning 2 IP(s) for domain mygw-xhttp-tunnel-de419efc723b.ad.us.ci -> [172.67.132.243 104.21.5.43]
+2026/11/25 05:41:16.556051 [Info] [3777385149] transport/internet: replace destination with tcp:172.67.132.243:443
+2026/11/25 05:41:16.556054 [Debug] [3777385149] transport/internet: dialing to tcp:172.67.132.243:443
+2026/11/25 05:41:16.568768 [Info] [3777385149] proxy/trojan: tunneling request to tcp:127.0.0.1:46201 via mygw-xhttp-tunnel-de419efc723b.ad.us.ci:443
+2026/11/25 05:41:23.774323 [Info] [1389051500] proxy/socks: TCP Connect request to tcp:127.0.0.1:46201
+2026/11/25 05:41:23.774350 [Info] [1389051500] app/dispatcher: default route for tcp:127.0.0.1:46201
+2026/11/25 05:41:23.774357 [Info] [1389051500] transport/internet/splithttp: XHTTP is dialing to tcp:mygw-xhttp-tunnel-de419efc723b.ad.us.ci:443, mode packet-up, HTTP version 2, host mygw-xhttp-tunnel-de419efc723b.ad.us.ci
+2026/11/25 05:41:23.774365 from tcp:127.0.0.1:49184 accepted tcp:127.0.0.1:46201
+2026/11/25 05:41:23.774436 [Info] [1389051500] proxy/trojan: tunneling request to tcp:127.0.0.1:46201 via mygw-xhttp-tunnel-de419efc723b.ad.us.ci:443
+2026/11/25 05:41:23.850391 [Info] [8044696] proxy/socks: TCP Connect request to tcp:api.ipify.org:443
+2026/11/25 05:41:23.850416 [Info] [8044696] app/dispatcher: default route for tcp:api.ipify.org:443
+2026/11/25 05:41:23.850421 [Info] [8044696] transport/internet/splithttp: XHTTP is dialing to tcp:mygw-xhttp-tunnel-de419efc723b.ad.us.ci:443, mode packet-up, HTTP version 2, host mygw-xhttp-tunnel-de419efc723b.ad.us.ci
+2026/11/25 05:41:23.850440 from tcp:127.0.0.1:49186 accepted tcp:api.ipify.org:443
+2026/11/25 05:41:23.850528 [Info] [8044696] proxy/trojan: tunneling request to tcp:api.ipify.org:443 via mygw-xhttp-tunnel-de419efc723b.ad.us.ci:443
