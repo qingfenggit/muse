@@ -92,8 +92,8 @@ XHTTP 集成测试。完整日志是 `XHTTP-EVIDENCE/cargo-test.log` 和
 python3 rust/scripts/xhttp_e2e.py --binary rust/target/release/mygw --cloudflare --worker-zone ad.us.ci
 ```
 
-最终结果待本轮执行完成后填入。证据写在 `XHTTP-EVIDENCE/standard-client-results.json`、
-`standard-client-run.log`、`gateway.log` 及每个协议/出站对应的 Xray 日志。
+最终结果（2026-11-25 04:41–04:43 UTC 执行完成）：16 组全部通过，0 失败——本地 8 组（VLESS/Trojan × direct/http/socks5/proxyip）与 Cloudflare 路径 8 组同矩阵。证据在 `XHTTP-EVIDENCE/standard-client-results.json`、
+`standard-client-run.log`、`gateway.log` 及每个协议/出站对应的 Xray 日志。Cloudflare 8 组走的是橙云域名 + Worker 流式反向代理（见下文第 8 条），不是原生 CDN 源站链路，也不是正式 Tunnel。
 
 每组都通过真实 SOCKS 入站 → Xray VLESS/Trojan → XHTTP → Rust mygw → 目标 HTTP 服务。
 每组先在不关闭上游 TCP 连接的情况下完成两次持续双向 echo，再校验 3,263,000 字节上传
