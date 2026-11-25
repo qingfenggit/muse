@@ -1,0 +1,29 @@
+{
+  "checked_at_utc": "2026-11-25T04:42:03.802128+00:00",
+  "xray_tag": "v26.11.9",
+  "xray_commit": "676eaf6",
+  "xray_binary_path": "/tmp/xray",
+  "xray_binary_sha256": "c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a",
+  "protocol_sources": [
+    {
+      "url": "https://raw.githubusercontent.com/XTLS/Xray-core/v26.11.9/transport/internet/splithttp/hub.go",
+      "sha256": "a651b04643dde70653955a55501f4607d7ed6bb647ea3d39596fb63f7d734aaa"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/XTLS/Xray-core/v26.11.9/transport/internet/splithttp/config.go",
+      "sha256": "a840d60915336c789b1720ede020334189d335b70a732ce9dc5deb9b93c7faa2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/XTLS/Xray-core/v26.11.9/transport/internet/splithttp/upload_queue.go",
+      "sha256": "261c7d1c523b53f94c7948dd42f8ed68300e425dcebdc196979c63d8372916b3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/XTLS/Xray-core/v26.11.9/transport/internet/splithttp/client.go",
+      "sha256": "b528c116a72e77cb51e4fb1978a07d0e92d6b0587e0bafb3011d4891a63499dc"
+    }
+  ],
+  "quick_tunnel_documentation": {
+    "url": "https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/",
+    "limitation": "Quick Tunnels do not support Server-Sent Events (SSE)."
+  }
+}

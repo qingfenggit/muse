@@ -1,0 +1,12 @@
+HTTP/2 522 
+date: Wed, 25 Nov 2026 04:36:39 GMT
+content-type: text/plain; charset=UTF-8
+content-length: 16
+cache-control: private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0
+expires: Thu, 01 Jan 1970 00:00:01 GMT
+referrer-policy: same-origin
+x-frame-options: SAMEORIGIN
+server: cloudflare
+cf-ray: a5fdf3a7ecf6fd90-SIN
+alt-svc: h3=":2083"; ma=86400
+

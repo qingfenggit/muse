@@ -1,0 +1,30 @@
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+A unified platform for anti-censorship.
+2026/11/25 04:22:25.231393 [Info] infra/conf/serial: Reading config: &{Name:/tmp/mygw-xhttp-e2e-ez34c61k/cloudflare-vless-direct.json Format:json}
+2026/11/25 04:22:25.233292 [Debug] app/log: Logger started
+2026/11/25 04:22:25.235380 [Info] app/dns: DNS: created localhost client
+2026/11/25 04:22:25.238081 [Debug] app/proxyman/inbound: creating stream worker on 127.0.0.1:40961
+2026/11/25 04:22:25.238237 [Info] transport/internet/tcp: listening tcp on 127.0.0.1:40961
+2026/11/25 04:22:25.238479 [Warning] core: Xray 26.11.9 started
+2026/11/25 04:22:25.268776 [Info] [3587182936] proxy/socks: Connection closed immediately, likely health check connection
+2026/11/25 04:22:25.274820 [Info] [2122292589] proxy/socks: TCP Connect request to tcp:127.0.0.1:45667
+2026/11/25 04:22:25.274870 [Info] [2122292589] app/dispatcher: default route for tcp:127.0.0.1:45667
+2026/11/25 04:22:25.274876 [Debug] [2122292589] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/11/25 04:22:25.274927 from tcp:127.0.0.1:39864 accepted tcp:127.0.0.1:45667
+2026/11/25 04:22:25.276562 [Info] [2122292589] transport/internet/splithttp: XHTTP is dialing to tcp:litigation-highly-posters-billy.trycloudflare.com:443, mode packet-up, HTTP version 2, host litigation-highly-posters-billy.trycloudflare.com
+2026/11/25 04:22:25.276703 [Info] app/dns: returning 2 IP(s) for domain litigation-highly-posters-billy.trycloudflare.com -> [104.16.230.132 104.16.231.132]
+2026/11/25 04:22:25.276712 [Info] [2122292589] transport/internet: replace destination with tcp:104.16.231.132:443
+2026/11/25 04:22:25.276716 [Debug] [2122292589] transport/internet: dialing to tcp:104.16.231.132:443
+2026/11/25 04:22:25.303217 [Info] [2122292589] proxy/vless/outbound: tunneling request to tcp:127.0.0.1:45667 via litigation-highly-posters-billy.trycloudflare.com:443
+2026/11/25 04:22:25.517475 [Info] [902105474] proxy/socks: TCP Connect request to tcp:127.0.0.1:45667
+2026/11/25 04:22:25.517497 [Info] [902105474] app/dispatcher: default route for tcp:127.0.0.1:45667
+2026/11/25 04:22:25.517502 [Debug] [902105474] transport/internet/splithttp: XMUX: creating xmuxClient because maxConnections was not hit, xmuxClients = 1
+2026/11/25 04:22:25.517517 from tcp:127.0.0.1:39866 accepted tcp:127.0.0.1:45667
+2026/11/25 04:22:25.517598 [Info] [902105474] transport/internet/splithttp: XHTTP is dialing to tcp:litigation-highly-posters-billy.trycloudflare.com:443, mode packet-up, HTTP version 2, host litigation-highly-posters-billy.trycloudflare.com
+2026/11/25 04:22:25.518310 [Info] app/dns: returning 2 IP(s) for domain litigation-highly-posters-billy.trycloudflare.com -> [104.16.230.132 104.16.231.132]
+2026/11/25 04:22:25.518326 [Info] [902105474] transport/internet: replace destination with tcp:104.16.230.132:443
+2026/11/25 04:22:25.518331 [Debug] [902105474] transport/internet: dialing to tcp:104.16.230.132:443
+2026/11/25 04:22:25.538228 [Info] [902105474] proxy/vless/outbound: tunneling request to tcp:127.0.0.1:45667 via litigation-highly-posters-billy.trycloudflare.com:443
+2026/11/25 04:22:26.592307 [Info] [902105474] transport/internet/splithttp: failed to send upload > transport/internet/splithttp: bad status code:409 Conflict
+2026/11/25 04:22:26.594105 [Info] [902105474] transport/internet/splithttp: failed to send upload > transport/internet/splithttp: bad status code:409 Conflict
+2026/11/25 04:22:26.597312 [Info] [902105474] transport/internet/splithttp: failed to send upload > transport/internet/splithttp: bad status code:409 Conflict

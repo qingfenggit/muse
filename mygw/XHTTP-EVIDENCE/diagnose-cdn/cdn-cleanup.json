@@ -1,0 +1,9 @@
+{
+  "hostname": "mygw-xhttp-85977aad8f.ad.us.ci",
+  "origin_ip": "140.245.37.133",
+  "origin_tls_port": 2083,
+  "existing_zone_ssl_mode": "full",
+  "dns_record_deleted": true,
+  "firewall_rules_deleted": true,
+  "errors": []
+}

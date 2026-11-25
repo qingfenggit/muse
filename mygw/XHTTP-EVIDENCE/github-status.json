@@ -1,0 +1,15 @@
+{
+  "checked_at_utc": "2026-11-25T04:25:04.106224+00:00",
+  "required_connector_file": "/home/ubuntu/workspace/custom-connectors/custom.github/CONNECTOR.md",
+  "connector_file_exists": false,
+  "github_connector_tool_available": false,
+  "local_git_repository_exists": false,
+  "unauthenticated_repository_api_http_status": 404,
+  "repository": "qingfenggit/muse",
+  "requested_branch": "xhttp",
+  "branch_created": false,
+  "commit_created": false,
+  "pushed": false,
+  "main_written": false,
+  "status": "blocked: specified connector file and managed GitHub API capability are unavailable in this session"
+}

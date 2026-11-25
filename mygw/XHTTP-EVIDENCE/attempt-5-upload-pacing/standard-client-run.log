@@ -1,0 +1,43 @@
+{"public_ip": "140.245.37.133", "xray_version": "Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)\nA unified platform for anti-censorship."}
+{"case": "local-vless-direct", "passed": true, "target": "http://127.0.0.1:45667", "peer": "127.0.0.1", "upload_bytes": 3263000, "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926", "download_bytes": 2097152, "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938", "proxy_connections": 0, "duration_seconds": 1.301, "expected_public_ip": "140.245.37.133", "observed_public_ip": "140.245.37.133"}
+{"case": "local-vless-http", "passed": true, "target": "http://127.0.0.1:45667", "peer": "127.0.0.1", "upload_bytes": 3263000, "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926", "download_bytes": 2097152, "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938", "proxy_connections": 3, "duration_seconds": 1.336}
+{"case": "local-vless-socks5", "passed": true, "target": "http://127.0.0.1:45667", "peer": "127.0.0.1", "upload_bytes": 3263000, "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926", "download_bytes": 2097152, "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938", "proxy_connections": 3, "duration_seconds": 1.312}
+{"case": "local-vless-proxyip", "passed": true, "target": "http://127.0.0.2:45667", "peer": "127.0.0.1", "upload_bytes": 3263000, "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926", "download_bytes": 2097152, "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938", "proxy_connections": 0, "duration_seconds": 1.33}
+{"case": "local-trojan-direct", "passed": true, "target": "http://127.0.0.1:45667", "peer": "127.0.0.1", "upload_bytes": 3263000, "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926", "download_bytes": 2097152, "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938", "proxy_connections": 0, "duration_seconds": 1.3, "expected_public_ip": "140.245.37.133", "observed_public_ip": "140.245.37.133"}
+{"case": "local-trojan-http", "passed": true, "target": "http://127.0.0.1:45667", "peer": "127.0.0.1", "upload_bytes": 3263000, "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926", "download_bytes": 2097152, "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938", "proxy_connections": 3, "duration_seconds": 1.308}
+{"case": "local-trojan-socks5", "passed": true, "target": "http://127.0.0.1:45667", "peer": "127.0.0.1", "upload_bytes": 3263000, "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926", "download_bytes": 2097152, "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938", "proxy_connections": 3, "duration_seconds": 1.353}
+{"case": "local-trojan-proxyip", "passed": true, "target": "http://127.0.0.2:45667", "peer": "127.0.0.1", "upload_bytes": 3263000, "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926", "download_bytes": 2097152, "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938", "proxy_connections": 0, "duration_seconds": 1.319}
+{"type": "cloudflared quick tunnel", "url": "https://litigation-highly-posters-billy.trycloudflare.com", "origin": "http://127.0.0.1:43399", "edge_transport": "HTTP/2 TLS with certificate validation", "tunnel_transport": "HTTP/2", "origin_transport": "HTTP/1.1", "temporary": true, "test_dns": "Cloudflare DoH answers are pinned in the disposable Xray process dns.hosts with UseIPv4; curl uses --resolve. System DNS configuration unchanged."}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 34394)
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/data/service/codex/mygw/rust/scripts/xhttp_e2e.py", line 157, in do_POST
+    self.reply(json.dumps({"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body), "peer": self.client_address[0]}).encode())
+  File "/data/service/codex/mygw/rust/scripts/xhttp_e2e.py", line 147, in reply
+    self.wfile.write(data)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+Traceback (most recent call last):
+  File "/data/service/codex/mygw/rust/scripts/xhttp_e2e.py", line 389, in <module>
+    run(parser.parse_args())
+  File "/data/service/codex/mygw/rust/scripts/xhttp_e2e.py", line 369, in run
+    result["cases"].append(run_case(args, case_stack, temporary, endpoint, protocol, route, routes[route], origin_port, user, password, result["public_ip"]))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/service/codex/mygw/rust/scripts/xhttp_e2e.py", line 256, in run_case
+    upload = json.loads(curl(target + "/upload", socks_port, data=UPLOAD))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/service/codex/mygw/rust/scripts/xhttp_e2e.py", line 207, in curl
+    raise RuntimeError(f"curl {url}: {completed.stderr.decode().strip()}")
+RuntimeError: curl http://127.0.0.1:45667/upload: curl: (56) Recv failure: Connection reset by peer

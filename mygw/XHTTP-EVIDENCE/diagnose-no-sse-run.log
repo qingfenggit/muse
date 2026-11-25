@@ -1,0 +1,17 @@
+{"public_ip": "140.245.37.133", "xray_version": "Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)\nA unified platform for anti-censorship."}
+{"type": "cloudflared quick tunnel", "url": "https://deborah-sims-premium-stolen.trycloudflare.com", "origin": "http://127.0.0.1:53295", "edge_transport": "HTTP/2 TLS with certificate validation", "tunnel_transport": "HTTP/2", "origin_transport": "HTTP/1.1", "temporary": true, "test_dns": "Cloudflare DoH answers are pinned in the disposable Xray process dns.hosts with UseIPv4; curl uses --resolve. System DNS configuration unchanged."}
+Traceback (most recent call last):
+  File "/data/service/codex/mygw/rust/scripts/xhttp_e2e.py", line 424, in <module>
+    run(parser.parse_args())
+  File "/data/service/codex/mygw/rust/scripts/xhttp_e2e.py", line 400, in run
+    result["cases"].append(run_case(args, case_stack, temporary, endpoint, protocol, route, routes[route], origin_port, echo_port, user, password, result["public_ip"]))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/service/codex/mygw/rust/scripts/xhttp_e2e.py", line 281, in run_case
+    streaming_roundtrip(socks_port, target_host, echo_port)
+  File "/data/service/codex/mygw/rust/scripts/xhttp_e2e.py", line 184, in streaming_roundtrip
+    require(read_exact(connection, len(payload)) == payload, "stream buffered until EOF or corrupted")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/service/codex/mygw/rust/scripts/xhttp_e2e.py", line 57, in read_exact
+    chunk = connection.recv(length - len(result))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: timed out

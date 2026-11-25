@@ -1,0 +1,414 @@
+{
+  "started_utc": "2026-11-25T04:41:12.873572+00:00",
+  "cases": [
+    {
+      "case": "local-vless-direct",
+      "passed": true,
+      "target": "http://127.0.0.1:35033",
+      "peer": "127.0.0.1",
+      "streaming_roundtrips_before_eof": 2,
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 0,
+      "duration_seconds": 7.206,
+      "expected_public_ip": "140.245.37.133",
+      "observed_public_ip": "140.245.37.133"
+    },
+    {
+      "case": "local-vless-http",
+      "passed": true,
+      "target": "http://127.0.0.1:35033",
+      "peer": "127.0.0.1",
+      "streaming_roundtrips_before_eof": 2,
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 4,
+      "duration_seconds": 7.233
+    },
+    {
+      "case": "local-vless-socks5",
+      "passed": true,
+      "target": "http://127.0.0.1:35033",
+      "peer": "127.0.0.1",
+      "streaming_roundtrips_before_eof": 2,
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 4,
+      "duration_seconds": 7.233
+    },
+    {
+      "case": "local-vless-proxyip",
+      "passed": true,
+      "target": "http://127.0.0.2:35033",
+      "peer": "127.0.0.1",
+      "streaming_roundtrips_before_eof": 2,
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 0,
+      "duration_seconds": 7.145
+    },
+    {
+      "case": "local-trojan-direct",
+      "passed": true,
+      "target": "http://127.0.0.1:35033",
+      "peer": "127.0.0.1",
+      "streaming_roundtrips_before_eof": 2,
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 0,
+      "duration_seconds": 7.189,
+      "expected_public_ip": "140.245.37.133",
+      "observed_public_ip": "140.245.37.133"
+    },
+    {
+      "case": "local-trojan-http",
+      "passed": true,
+      "target": "http://127.0.0.1:35033",
+      "peer": "127.0.0.1",
+      "streaming_roundtrips_before_eof": 2,
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 4,
+      "duration_seconds": 7.242
+    },
+    {
+      "case": "local-trojan-socks5",
+      "passed": true,
+      "target": "http://127.0.0.1:35033",
+      "peer": "127.0.0.1",
+      "streaming_roundtrips_before_eof": 2,
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 4,
+      "duration_seconds": 7.166
+    },
+    {
+      "case": "local-trojan-proxyip",
+      "passed": true,
+      "target": "http://127.0.0.2:35033",
+      "peer": "127.0.0.1",
+      "streaming_roundtrips_before_eof": 2,
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 0,
+      "duration_seconds": 7.166
+    },
+    {
+      "case": "cloudflare-vless-direct",
+      "passed": true,
+      "target": "http://127.0.0.1:35033",
+      "peer": "127.0.0.1",
+      "streaming_roundtrips_before_eof": 2,
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 0,
+      "duration_seconds": 7.706,
+      "expected_public_ip": "140.245.37.133",
+      "observed_public_ip": "140.245.37.133"
+    },
+    {
+      "case": "cloudflare-vless-http",
+      "passed": true,
+      "target": "http://127.0.0.1:35033",
+      "peer": "127.0.0.1",
+      "streaming_roundtrips_before_eof": 2,
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 4,
+      "duration_seconds": 7.875
+    },
+    {
+      "case": "cloudflare-vless-socks5",
+      "passed": true,
+      "target": "http://127.0.0.1:35033",
+      "peer": "127.0.0.1",
+      "streaming_roundtrips_before_eof": 2,
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 4,
+      "duration_seconds": 7.924
+    },
+    {
+      "case": "cloudflare-vless-proxyip",
+      "passed": true,
+      "target": "http://127.0.0.2:35033",
+      "peer": "127.0.0.1",
+      "streaming_roundtrips_before_eof": 2,
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 0,
+      "duration_seconds": 7.806
+    },
+    {
+      "case": "cloudflare-trojan-direct",
+      "passed": true,
+      "target": "http://127.0.0.1:35033",
+      "peer": "127.0.0.1",
+      "streaming_roundtrips_before_eof": 2,
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 0,
+      "duration_seconds": 7.379,
+      "expected_public_ip": "140.245.37.133",
+      "observed_public_ip": "140.245.37.133"
+    },
+    {
+      "case": "cloudflare-trojan-http",
+      "passed": true,
+      "target": "http://127.0.0.1:35033",
+      "peer": "127.0.0.1",
+      "streaming_roundtrips_before_eof": 2,
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 4,
+      "duration_seconds": 7.572
+    },
+    {
+      "case": "cloudflare-trojan-socks5",
+      "passed": true,
+      "target": "http://127.0.0.1:35033",
+      "peer": "127.0.0.1",
+      "streaming_roundtrips_before_eof": 2,
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 4,
+      "duration_seconds": 7.683
+    },
+    {
+      "case": "cloudflare-trojan-proxyip",
+      "passed": true,
+      "target": "http://127.0.0.2:35033",
+      "peer": "127.0.0.1",
+      "streaming_roundtrips_before_eof": 2,
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 0,
+      "duration_seconds": 7.46
+    }
+  ],
+  "no_sse_header": false,
+  "xray_version": "Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)\nA unified platform for anti-censorship.",
+  "public_ip": "140.245.37.133",
+  "gateway_listen": "0.0.0.0:18083",
+  "cloudflare": {
+    "type": "Cloudflare proxied DNS domain with a streaming Worker reverse proxy",
+    "url": "https://mygw-xhttp-53feb3cad9.ad.us.ci:443",
+    "origin": "http://mygw-xhttp-origin-53feb3cad9.ad.us.ci:18083",
+    "edge_transport": "HTTP/2 TLS with certificate validation",
+    "origin_transport": "HTTP/1.1",
+    "temporary": true,
+    "resources": {
+      "hostname": "mygw-xhttp-53feb3cad9.ad.us.ci",
+      "origin_hostname": "mygw-xhttp-origin-53feb3cad9.ad.us.ci",
+      "origin_ip": "140.245.37.133",
+      "origin_port": 18083,
+      "script": "mygw-xhttp-53feb3cad9",
+      "dns_records_deleted": true,
+      "route_deleted": true,
+      "script_deleted": true,
+      "errors": []
+    },
+    "test_dns": "Cloudflare DoH answers are pinned in the disposable Xray process dns.hosts with UseIPv4; curl uses --resolve. System DNS configuration unchanged.",
+    "edge_ips": [
+      "172.67.132.243",
+      "104.21.5.43"
+    ]
+  },
+  "route_events": [
+    {
+      "route": "http",
+      "target": "127.0.0.1:37881",
+      "authenticated": true
+    },
+    {
+      "route": "http",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "http",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "http",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "socks5",
+      "target": "127.0.0.1:37881",
+      "authenticated": true
+    },
+    {
+      "route": "socks5",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "socks5",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "socks5",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "http",
+      "target": "127.0.0.1:37881",
+      "authenticated": true
+    },
+    {
+      "route": "http",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "http",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "http",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "socks5",
+      "target": "127.0.0.1:37881",
+      "authenticated": true
+    },
+    {
+      "route": "socks5",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "socks5",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "socks5",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "http",
+      "target": "127.0.0.1:37881",
+      "authenticated": true
+    },
+    {
+      "route": "http",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "http",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "http",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "socks5",
+      "target": "127.0.0.1:37881",
+      "authenticated": true
+    },
+    {
+      "route": "socks5",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "socks5",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "socks5",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "http",
+      "target": "127.0.0.1:37881",
+      "authenticated": true
+    },
+    {
+      "route": "http",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "http",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "http",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "socks5",
+      "target": "127.0.0.1:37881",
+      "authenticated": true
+    },
+    {
+      "route": "socks5",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "socks5",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    },
+    {
+      "route": "socks5",
+      "target": "127.0.0.1:35033",
+      "authenticated": true
+    }
+  ],
+  "passed": true,
+  "finished_utc": "2026-11-25T04:43:29.329965+00:00",
+  "processes_cleaned_up": true
+}

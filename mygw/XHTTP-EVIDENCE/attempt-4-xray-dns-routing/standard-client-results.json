@@ -1,0 +1,127 @@
+{
+  "started_utc": "2026-11-25T04:20:18.233200+00:00",
+  "cases": [
+    {
+      "case": "local-vless-direct",
+      "passed": true,
+      "target": "http://127.0.0.1:33963",
+      "peer": "127.0.0.1",
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 0,
+      "duration_seconds": 1.313,
+      "expected_public_ip": "140.245.37.133",
+      "observed_public_ip": "140.245.37.133"
+    },
+    {
+      "case": "local-vless-http",
+      "passed": true,
+      "target": "http://127.0.0.1:33963",
+      "peer": "127.0.0.1",
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 3,
+      "duration_seconds": 1.356
+    },
+    {
+      "case": "local-vless-socks5",
+      "passed": true,
+      "target": "http://127.0.0.1:33963",
+      "peer": "127.0.0.1",
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 3,
+      "duration_seconds": 1.349
+    },
+    {
+      "case": "local-vless-proxyip",
+      "passed": true,
+      "target": "http://127.0.0.2:33963",
+      "peer": "127.0.0.1",
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 0,
+      "duration_seconds": 1.333
+    },
+    {
+      "case": "local-trojan-direct",
+      "passed": true,
+      "target": "http://127.0.0.1:33963",
+      "peer": "127.0.0.1",
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 0,
+      "duration_seconds": 1.307,
+      "expected_public_ip": "140.245.37.133",
+      "observed_public_ip": "140.245.37.133"
+    },
+    {
+      "case": "local-trojan-http",
+      "passed": true,
+      "target": "http://127.0.0.1:33963",
+      "peer": "127.0.0.1",
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 3,
+      "duration_seconds": 1.303
+    },
+    {
+      "case": "local-trojan-socks5",
+      "passed": true,
+      "target": "http://127.0.0.1:33963",
+      "peer": "127.0.0.1",
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 3,
+      "duration_seconds": 1.346
+    },
+    {
+      "case": "local-trojan-proxyip",
+      "passed": true,
+      "target": "http://127.0.0.2:33963",
+      "peer": "127.0.0.1",
+      "upload_bytes": 3263000,
+      "upload_sha256": "4bb876f1ad8e1b99dbad58a360af8ded741670929d0a25b3f7d4d5b1b762d926",
+      "download_bytes": 2097152,
+      "download_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "proxy_connections": 0,
+      "duration_seconds": 1.317
+    }
+  ],
+  "xray_version": "Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)\nA unified platform for anti-censorship.",
+  "cloudflared_version": "cloudflared version 2026.10.7 (built 2026-10-30-17:05 UTC)",
+  "public_ip": "140.245.37.133",
+  "gateway_listen": "127.0.0.1:37939",
+  "cloudflare": {
+    "type": "cloudflared quick tunnel",
+    "url": "https://beginner-novel-americas-cottages.trycloudflare.com",
+    "origin": "http://127.0.0.1:37939",
+    "edge_transport": "HTTP/2 TLS with certificate validation",
+    "tunnel_transport": "HTTP/2",
+    "origin_transport": "HTTP/1.1",
+    "temporary": true,
+    "test_dns": "Xray per-process DNS server 1.1.1.1 with UseIPv4; curl bootstrap uses Cloudflare DoH and --resolve. System DNS configuration unchanged.",
+    "edge_ips": [
+      "104.16.230.132",
+      "104.16.231.132"
+    ]
+  },
+  "passed": false,
+  "error": "curl https://api.ipify.org: curl: (28) SSL connection timeout",
+  "finished_utc": "2026-11-25T04:21:34.860715+00:00",
+  "processes_cleaned_up": true
+}

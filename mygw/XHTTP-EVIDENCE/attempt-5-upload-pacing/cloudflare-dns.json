@@ -1,0 +1,52 @@
+[
+  {
+    "Status": 3,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "litigation-highly-posters-billy.trycloudflare.com",
+        "type": 1
+      }
+    ],
+    "Authority": [
+      {
+        "name": "trycloudflare.com",
+        "type": 6,
+        "TTL": 60,
+        "data": "kevin.ns.cloudflare.com. dns.cloudflare.com. 2421066232 10000 2400 604800 60"
+      }
+    ]
+  },
+  {
+    "Status": 0,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "litigation-highly-posters-billy.trycloudflare.com",
+        "type": 1
+      }
+    ],
+    "Answer": [
+      {
+        "name": "litigation-highly-posters-billy.trycloudflare.com",
+        "type": 1,
+        "TTL": 300,
+        "data": "104.16.230.132"
+      },
+      {
+        "name": "litigation-highly-posters-billy.trycloudflare.com",
+        "type": 1,
+        "TTL": 300,
+        "data": "104.16.231.132"
+      }
+    ]
+  }
+]

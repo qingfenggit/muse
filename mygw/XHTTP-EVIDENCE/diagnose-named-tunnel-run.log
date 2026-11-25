@@ -1,0 +1,19 @@
+{"public_ip": "140.245.37.133", "xray_version": "Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)\nA unified platform for anti-censorship."}
+Traceback (most recent call last):
+  File "/data/service/codex/mygw/rust/scripts/xhttp_e2e.py", line 503, in <module>
+    run(parser.parse_args())
+  File "/data/service/codex/mygw/rust/scripts/xhttp_e2e.py", line 428, in run
+    hostname, token_path, named_metadata = stack.enter_context(named_tunnel(args.tunnel_zone, gateway_port, temporary, args.evidence))
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 526, in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/data/service/codex/mygw/rust/scripts/xhttp_e2e.py", line 67, in named_tunnel
+    tunnel = cloudflare_api("POST", tunnel_path, {
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/service/codex/mygw/rust/scripts/xhttp_e2e.py", line 53, in cloudflare_api
+    raise RuntimeError(f"Cloudflare API {method} {path}: HTTP {error.code}, {result.get('errors', [])}") from None
+RuntimeError: Cloudflare API POST accounts/ebf08709635d85569b2a203a74ee8ae0/cfd_tunnel: HTTP 403, [{'code': 10000, 'message': 'Authentication error', 'documentation_url': 'https://developers.cloudflare.com/api/resources/zero_trust/subresources/tunnels/subresources/cloudflared/methods/create'}]

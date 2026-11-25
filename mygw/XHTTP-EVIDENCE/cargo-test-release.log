@@ -1,0 +1,108 @@
+   Compiling mygw v0.1.0 (/data/service/codex/mygw/rust)
+    Finished `release` profile [optimized] target(s) in 30.57s
+     Running unittests src/main.rs (rust/target/release/deps/mygw-c9ff9689e6dbe230)
+
+running 80 tests
+test address::tests::read_address_protocol_mismatch ... ok
+test address::tests::read_domain_boundary_chars_ok ... ok
+test address::tests::read_address_trojan_types ... ok
+test address::tests::read_address_vless_types ... ok
+test address::tests::read_domain_empty_len_errors ... ok
+test address::tests::read_domain_invalid_chars ... ok
+test address::tests::read_domain_ok ... ok
+test address::tests::read_domain_truncated ... ok
+test address::tests::read_ipv4_addr ... ok
+test address::tests::read_ipv6_addr ... ok
+test address::tests::read_port_truncated ... ok
+test address::tests::target_address_display_and_accessors ... ok
+test auth::tests::trojan_auth_rejects_invalid_crlf ... ok
+test auth::tests::trojan_auth_rejects_invalid_hex ... ok
+test auth::tests::trojan_auth_rejects_short_input ... ok
+test auth::tests::uuid_accepts_valid_formats ... ok
+test auth::tests::uuid_rejects_invalid_format ... ok
+test auth::tests::vless_auth_checks_membership ... ok
+test address::tests::read_port_big_endian ... ok
+test auth::tests::uuid_rejects_invalid_length ... ok
+test auth::tests::vless_auth_rejects_malformed_uuid_before_membership_check ... ok
+test config::tests::decoy_page_optional ... ok
+test config::tests::empty_trojan_password_errors ... ok
+test auth::tests::trojan_auth_accepts_valid_request ... ok
+test config::tests::invalid_uuid_in_config_errors ... ok
+test config::tests::invalid_uuids_rejected ... ok
+test config::tests::load_from_file_success ... ok
+test config::tests::load_missing_file_errors ... ok
+test config::tests::missing_listen_errors ... ok
+test config::tests::missing_users_errors ... ok
+test config::tests::parse_valid_config ... ok
+test config::tests::valid_uuids_accepted ... ok
+test config::tests::xhttp_opt_in_and_limits ... ok
+test proxy::tests::empty_input_returns_direct ... ok
+test proxy::tests::empty_values_fall_through_in_priority_order ... ok
+test proxy::tests::http_only_from_path ... ok
+test proxy::tests::parse_creds_plain_host_form ... ok
+test proxy::tests::parse_creds_scheme_form ... ok
+test proxy::tests::parse_creds_user_pass_at_form ... ok
+test proxy::tests::path_http_scheme_keeps_full_host_port ... ok
+test config::tests::empty_listen_errors ... ok
+test proxy::tests::path_socks5_with_creds ... ok
+test proxy::tests::priority_proxyip_over_http ... ok
+test proxy::tests::query_decodes_keys_values_and_plus ... ok
+test config::tests::malformed_json_errors ... ok
+test proxy::tests::query_fallback_when_not_in_path ... ok
+test config::tests::ws_path_optional ... ok
+test proxy::tests::query_socks5_scheme_with_creds ... ok
+test server::tests::downlink_forwards_upstream_data ... ok
+test proxy::tests::priority_socks5_over_proxyip_and_http ... ok
+test server::tests::downlink_preserves_data_across_buffer_boundaries ... ok
+test server::tests::is_path_allowed_matches_exact_subpath_miss_and_empty ... ok
+test server::tests::client_close_half_closes_upstream_and_still_echoes ... ok
+test server::tests::http_connect_buffered_tunnel_data_not_lost ... ok
+test server::tests::percent_encoded_ws_path_selects_proxyip ... ok
+test server::tests::plain_get_returns_decoy_page ... ok
+test server::tests::plain_get_returns_embedded_decoy_by_default ... ok
+test server::tests::subsequent_binary_frames_echo ... ok
+test server::tests::trojan_extra_crlf_is_rejected ... ok
+test server::tests::plain_get_decoy_missing_falls_back ... ok
+test server::tests::trojan_first_frame_with_glued_data_echoes ... ok
+test server::tests::trojan_uppercase_digest_authenticates_and_echoes ... ok
+test server::tests::trojan_wrong_hash_closes_without_reply ... ok
+test server::tests::vless_first_frame_with_glued_data_echoes ... ok
+test server::tests::trojan_valid_hash_authenticates_and_dials ... ok
+test server::tests::vless_non_connect_command_closes ... ok
+test server::tests::vless_header_spans_binary_messages_and_preserves_payload ... ok
+test server::tests::vless_valid_uuid_authenticates_and_dials ... ok
+test server::tests::vless_text_header_follows_control_and_empty_messages ... ok
+test server::tests::wrong_path_handshake_returns_404 ... ok
+test upstream::tests::connect_request_with_creds ... ok
+test server::tests::vless_wrong_uuid_closes_without_reply ... ok
+test upstream::tests::connect_request_without_creds ... ok
+test upstream::tests::dial_direct_connects_and_echoes ... ok
+test upstream::tests::http_connect_forbidden_errors ... ok
+test upstream::tests::proxyip_rewrites_targets ... ok
+test upstream::tests::http_connect_success ... ok
+test upstream::tests::socks5_connect_success ... ok
+test server::tests::keepalive_ping_is_sent ... ok
+test server::tests::idle_timeout_closes_connection ... ok
+
+test result: ok. 80 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+     Running tests/e2e.rs (rust/target/release/deps/e2e-da9f2cd65df569df)
+
+running 4 tests
+test wrong_uuid_disconnects_without_reply ... ok
+test decoy_page_served_and_ws_still_works ... ok
+test uppercase_configured_uuid_authenticates ... ok
+test vless_handshake_and_echo_roundtrip ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/xhttp.rs (rust/target/release/deps/xhttp-11d4f0ae0a60b40d)
+
+running 4 tests
+test xhttp_decoy_reload_fallback_and_ws_coexist ... ok
+test xhttp_invalid_auth_cannot_dial_target ... ok
+test xhttp_http1_http2_vless_trojan_and_reordered_split_headers ... ok
+test xhttp_limits_duplicate_get_route_conflict_and_orphan_expiry ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.08s
+

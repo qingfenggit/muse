@@ -1,0 +1,13 @@
+{
+  "started_utc": "2026-11-25T04:31:59.020463+00:00",
+  "cases": [],
+  "no_sse_header": false,
+  "xray_version": "Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)\nA unified platform for anti-censorship.",
+  "cloudflared_version": "cloudflared version 2026.10.7 (built 2026-10-30-17:05 UTC)",
+  "public_ip": "140.245.37.133",
+  "gateway_listen": "127.0.0.1:49147",
+  "passed": false,
+  "error": "Cloudflare API POST accounts/ebf08709635d85569b2a203a74ee8ae0/cfd_tunnel: HTTP 403, [{'code': 10000, 'message': 'Authentication error', 'documentation_url': 'https://developers.cloudflare.com/api/resources/zero_trust/subresources/tunnels/subresources/cloudflared/methods/create'}]",
+  "finished_utc": "2026-11-25T04:32:01.362099+00:00",
+  "processes_cleaned_up": true
+}

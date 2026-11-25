@@ -1,0 +1,13 @@
+INFO mygw::server listening addr=0.0.0.0:18083
+INFO mygw::xhttp XHTTP enabled path=/xhttp mode=packet-up http=1.1,2
+DEBUG mygw::xhttp peer=127.0.0.1:45768 HTTP connection ended kind=InvalidData
+INFO mygw::xhttp peer=162.158.106.82:10915 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:36967 route=Direct
+INFO mygw::xhttp peer=172.68.164.102:10097 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:41091 route=Direct
+INFO mygw::xhttp peer=172.71.124.47:11051 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:41091 route=Direct
+DEBUG mygw::xhttp peer=162.158.106.82:10915 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=162.158.106.83:12011 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:41091 route=Direct
+INFO mygw::xhttp peer=172.71.124.47:11047 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=api.ipify.org:443 route=Direct
+DEBUG mygw::xhttp peer=172.71.124.47:11047 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=104.23.175.253:11754 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=172.68.164.102:10099 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=172.68.164.102:10097 HTTP connection ended kind=Other

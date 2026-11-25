@@ -10,6 +10,36 @@ pub struct Config {
     pub ws_path: String,
     #[serde(default)]
     pub decoy_page: Option<String>,
+    #[serde(default)]
+    pub xhttp: Option<XhttpConfig>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct XhttpConfig {
+    pub path: String,
+    pub mode: String,
+    pub no_sse_header: bool,
+    pub max_post_bytes: usize,
+    pub max_buffered_posts: usize,
+    pub max_buffered_bytes: usize,
+    pub max_sessions: usize,
+    pub session_timeout_secs: u64,
+}
+
+impl Default for XhttpConfig {
+    fn default() -> Self {
+        Self {
+            path: "/xhttp".into(),
+            mode: "packet-up".into(),
+            no_sse_header: false,
+            max_post_bytes: 1_000_000,
+            max_buffered_posts: 30,
+            max_buffered_bytes: 64 * 1024 * 1024,
+            max_sessions: 256,
+            session_timeout_secs: 120,
+        }
+    }
 }
 
 #[derive(Debug, Default, Deserialize)]
@@ -74,6 +104,27 @@ impl Config {
             return Err(ConfigError::Invalid(
                 "配置错误: listen 不能为空".to_string(),
             ));
+        }
+        if let Some(xhttp) = &self.xhttp {
+            if !xhttp.path.starts_with('/')
+                || xhttp.path.contains(['?', '#', '%'])
+                || xhttp.path.bytes().any(|byte| byte.is_ascii_control() || byte == b' ')
+                || xhttp.path.trim_end_matches('/').is_empty()
+            {
+                return Err(ConfigError::Invalid("配置错误: xhttp.path 必须是绝对路径，不能包含 query、fragment、转义或空白".into()));
+            }
+            if xhttp.mode != "packet-up" {
+                return Err(ConfigError::Invalid("配置错误: xhttp.mode 只支持 packet-up".into()));
+            }
+            if xhttp.max_post_bytes == 0
+                || xhttp.max_post_bytes > 16 * 1024 * 1024
+                || xhttp.max_buffered_posts == 0
+                || xhttp.max_buffered_bytes < xhttp.max_post_bytes
+                || xhttp.max_sessions == 0
+                || xhttp.session_timeout_secs == 0
+            {
+                return Err(ConfigError::Invalid("配置错误: XHTTP 限额必须为正，max_post_bytes <= 16 MiB，max_buffered_bytes >= max_post_bytes".into()));
+            }
         }
         Ok(())
     }
@@ -155,6 +206,34 @@ mod tests {
         assert_eq!(cfg.decoy_page.as_deref(), Some("page.html"));
         let cfg = Config::from_str(r#"{"listen":"127.0.0.1:1","users":{}}"#).unwrap();
         assert_eq!(cfg.decoy_page, None);
+    }
+
+    #[test]
+    fn xhttp_opt_in_and_limits() {
+        assert!(Config::from_str(VALID_JSON).unwrap().xhttp.is_none());
+        let cfg = Config::from_str(r#"{"listen":"127.0.0.1:1","users":{},"xhttp":{}}"#).unwrap();
+        let xhttp = cfg.xhttp.unwrap();
+        assert_eq!(xhttp.path, "/xhttp");
+        assert_eq!(xhttp.mode, "packet-up");
+        assert!(!xhttp.no_sse_header);
+        assert_eq!(xhttp.max_post_bytes, 1_000_000);
+        for invalid in [
+            r#"{"path":"relative"}"#,
+            r#"{"path":"/"}"#,
+            r#"{"path":"/xhttp?http=proxy"}"#,
+            r#"{"path":"/xhttp%2f"}"#,
+            r#"{"mode":"stream-up"}"#,
+            r#"{"max_sessions":0}"#,
+            r#"{"max_post_bytes":0}"#,
+            r#"{"max_post_bytes":16777217}"#,
+            r#"{"max_buffered_posts":0}"#,
+            r#"{"max_buffered_bytes":1}"#,
+            r#"{"session_timeout_secs":0}"#,
+            r#"{"typo":true}"#,
+        ] {
+            let json = format!(r#"{{"listen":"127.0.0.1:1","users":{{}},"xhttp":{invalid}}}"#);
+            assert!(Config::from_str(&json).is_err(), "{invalid}");
+        }
     }
 
     #[test]

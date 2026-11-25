@@ -65,7 +65,7 @@ const PING_WRITE_TIMEOUT: Duration = Duration::from_secs(5);
 
 const DOWNLINK_BUFFER_SIZE: usize = 64 * 1024;
 const WS_READ_BUFFER_SIZE: usize = 4 * 1024;
-const DEFAULT_DECOY: &str = include_str!("../decoy.example.html");
+pub(crate) const DEFAULT_DECOY: &str = include_str!("../decoy.example.html");
 
 /// 转发的可调超时参数。生产使用 `Default`（Ping 45s / 空闲 120s），
 /// 测试可注入更短的值，从而在不改生产默认值的前提下验证保活与空闲断开。
@@ -90,7 +90,7 @@ impl Default for ForwardOptions {
 ///
 /// HTTP CONNECT 模式保留 `BufReader`，以便保留握手期间可能已读入缓冲区的隧道数据；
 /// 其余模式直接持有 `TcpStream`。两种形态都供第 6 块消费。
-enum UpstreamConn {
+pub(crate) enum UpstreamConn {
     Plain(TcpStream),
     Buffered(BufReader<TcpStream>),
 }
@@ -148,7 +148,37 @@ pub async fn serve(
 ) -> io::Result<()> {
     let listener = TcpListener::bind(&config.listen).await?;
     log::info!("listening addr={}", listener.local_addr()?);
+    if config.xhttp.is_some() {
+        return crate::xhttp::serve(listener, config, vless_users, trojan_users).await;
+    }
     serve_listener(listener, config.ws_path, config.decoy_page, vless_users, trojan_users).await
+}
+
+pub(crate) async fn is_websocket_request(stream: &TcpStream) -> io::Result<bool> {
+    let head = peek_request_head(stream)
+        .await
+        .map_err(|reason| io::Error::new(io::ErrorKind::InvalidData, reason))?;
+    Ok(parse_request_head(&head).is_some_and(|head| head.upgrade_websocket))
+}
+
+pub(crate) async fn handle_websocket(
+    stream: TcpStream,
+    peer: SocketAddr,
+    config: &Config,
+    vless_users: &HashSet<String>,
+    trojan_users: &HashSet<String>,
+) {
+    let reason = handle_conn(
+        stream,
+        peer,
+        &config.ws_path,
+        &config.decoy_page,
+        vless_users,
+        trojan_users,
+        ForwardOptions::default(),
+    )
+    .await;
+    log::info!("peer={peer} disconnected reason={reason}");
 }
 
 /// accept 循环实现。独立成函数便于测试直接注入已绑定的监听器。
@@ -344,7 +374,7 @@ async fn handle_conn(
     forward(ws, upstream, forward_options, head_rest.len(), peer).await
 }
 
-fn target_for_log(target: &TargetAddress) -> String {
+pub(crate) fn target_for_log(target: &TargetAddress) -> String {
     match target {
         TargetAddress::Domain { domain, port } if !domain.bytes().all(|byte| {
             byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_')
@@ -385,12 +415,7 @@ async fn read_protocol_header(
         } else {
             Protocol::Trojan
         };
-        let parsed = if protocol == Protocol::Vless {
-            parse_vless(&data, vless_users)
-                .map(|(version, target, len)| (Some(version), target, len))
-        } else {
-            parse_trojan(&data, trojan_users).map(|(target, len)| (None, target, len))
-        };
+        let parsed = parse_protocol_header(&data, vless_users, trojan_users);
         match parsed {
             Ok((version, target, len)) => return Ok((version, target, data, len)),
             Err(HeaderError::Incomplete) => continue,
@@ -407,7 +432,7 @@ async fn read_protocol_header(
 }
 
 /// 按代理类型拨号上游。HTTP CONNECT 保留 `BufReader`。
-async fn dial_upstream_conn(params: &ProxyParams, target: &TargetAddress) -> io::Result<UpstreamConn> {
+pub(crate) async fn dial_upstream_conn(params: &ProxyParams, target: &TargetAddress) -> io::Result<UpstreamConn> {
     match params.proxy_type {
         ProxyType::Http => {
             let reader = dial_http_connect(
@@ -667,10 +692,25 @@ fn parse_request_head(buf: &[u8]) -> Option<RequestHead> {
     })
 }
 
-enum HeaderError {
+#[derive(Debug)]
+pub(crate) enum HeaderError {
     Incomplete,
     Auth,
     Invalid,
+}
+
+pub(crate) fn parse_protocol_header(
+    data: &[u8],
+    vless_users: &HashSet<String>,
+    trojan_users: &HashSet<String>,
+) -> Result<(Option<u8>, TargetAddress, usize), HeaderError> {
+    match data.first() {
+        Some(0) => parse_vless(data, vless_users)
+            .map(|(version, target, length)| (Some(version), target, length)),
+        Some(_) => parse_trojan(data, trojan_users)
+            .map(|(target, length)| (None, target, length)),
+        None => Err(HeaderError::Incomplete),
+    }
 }
 
 impl From<AddressError> for HeaderError {

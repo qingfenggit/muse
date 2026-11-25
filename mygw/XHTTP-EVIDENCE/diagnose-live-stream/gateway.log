@@ -1,0 +1,7 @@
+INFO mygw::server listening addr=127.0.0.1:41549
+INFO mygw::xhttp XHTTP enabled path=/xhttp mode=packet-up http=1.1,2
+DEBUG mygw::xhttp peer=127.0.0.1:60594 HTTP connection ended kind=InvalidData
+INFO mygw::xhttp peer=127.0.0.1:37238 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:46595 route=Direct
+DEBUG mygw::xhttp peer=127.0.0.1:37250 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=127.0.0.1:37238 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=127.0.0.1:37238 XHTTP session ended kind=ConnectionAborted

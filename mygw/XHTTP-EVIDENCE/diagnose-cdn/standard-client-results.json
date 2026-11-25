@@ -1,0 +1,36 @@
+{
+  "started_utc": "2026-11-25T04:35:31.361752+00:00",
+  "cases": [],
+  "no_sse_header": false,
+  "xray_version": "Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)\nA unified platform for anti-censorship.",
+  "cloudflared_version": "cloudflared version 2026.10.7 (built 2026-10-30-17:05 UTC)",
+  "public_ip": "140.245.37.133",
+  "gateway_listen": "127.0.0.1:57659",
+  "cloudflare": {
+    "type": "Cloudflare proxied DNS CDN",
+    "url": "https://mygw-xhttp-85977aad8f.ad.us.ci:2083",
+    "origin": "http://127.0.0.1:57659",
+    "edge_transport": "HTTP/2 TLS with certificate validation",
+    "tunnel_transport": null,
+    "origin_transport": "HTTP/1.1",
+    "temporary": true,
+    "test_dns": "Cloudflare DoH answers are pinned in the disposable Xray process dns.hosts with UseIPv4; curl uses --resolve. System DNS configuration unchanged.",
+    "resources": {
+      "hostname": "mygw-xhttp-85977aad8f.ad.us.ci",
+      "origin_ip": "140.245.37.133",
+      "origin_tls_port": 2083,
+      "existing_zone_ssl_mode": "full",
+      "dns_record_deleted": true,
+      "firewall_rules_deleted": true,
+      "errors": []
+    },
+    "edge_ips": [
+      "172.67.132.243",
+      "104.21.5.43"
+    ]
+  },
+  "passed": false,
+  "error": "curl https://mygw-xhttp-85977aad8f.ad.us.ci:2083/: curl: (22) The requested URL returned error: 522",
+  "finished_utc": "2026-11-25T04:36:42.294720+00:00",
+  "processes_cleaned_up": true
+}

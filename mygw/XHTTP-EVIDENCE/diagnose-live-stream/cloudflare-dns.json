@@ -1,0 +1,52 @@
+[
+  {
+    "Status": 3,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "slim-nuke-knows-breeding.trycloudflare.com",
+        "type": 1
+      }
+    ],
+    "Authority": [
+      {
+        "name": "trycloudflare.com",
+        "type": 6,
+        "TTL": 60,
+        "data": "kevin.ns.cloudflare.com. dns.cloudflare.com. 2421066621 10000 2400 604800 60"
+      }
+    ]
+  },
+  {
+    "Status": 0,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "slim-nuke-knows-breeding.trycloudflare.com",
+        "type": 1
+      }
+    ],
+    "Answer": [
+      {
+        "name": "slim-nuke-knows-breeding.trycloudflare.com",
+        "type": 1,
+        "TTL": 300,
+        "data": "104.16.230.132"
+      },
+      {
+        "name": "slim-nuke-knows-breeding.trycloudflare.com",
+        "type": 1,
+        "TTL": 300,
+        "data": "104.16.231.132"
+      }
+    ]
+  }
+]

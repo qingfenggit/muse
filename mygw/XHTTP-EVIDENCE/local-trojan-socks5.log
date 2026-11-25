@@ -1,0 +1,45 @@
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+A unified platform for anti-censorship.
+2026/11/25 04:41:57.508088 [Info] infra/conf/serial: Reading config: &{Name:/tmp/mygw-xhttp-e2e-2c70d30v/local-trojan-socks5.json Format:json}
+2026/11/25 04:41:57.509326 [Warning] common/errors: The feature Trojan (with no Flow, etc.) is deprecated, not recommended for using and might be removed. Please migrate to VLESS with Flow & Seed as soon as possible.
+2026/11/25 04:41:57.509525 [Debug] app/log: Logger started
+2026/11/25 04:41:57.509547 [Info] app/dns: DNS: created localhost client
+2026/11/25 04:41:57.511873 [Debug] app/proxyman/inbound: creating stream worker on 127.0.0.1:35345
+2026/11/25 04:41:57.512021 [Info] transport/internet/tcp: listening tcp on 127.0.0.1:35345
+2026/11/25 04:41:57.512246 [Warning] core: Xray 26.11.9 started
+2026/11/25 04:41:57.540185 [Info] [1574892442] proxy/socks: Connection closed immediately, likely health check connection
+2026/11/25 04:41:57.540435 [Info] [3052529243] proxy/socks: TCP Connect request to tcp:127.0.0.1:37881
+2026/11/25 04:41:57.540446 [Info] [3052529243] app/dispatcher: default route for tcp:127.0.0.1:37881
+2026/11/25 04:41:57.540453 [Debug] [3052529243] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/11/25 04:41:57.540524 [Info] [3052529243] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:18083, mode packet-up, HTTP version 1.1, host 127.0.0.1
+2026/11/25 04:41:57.540532 from tcp:127.0.0.1:45736 accepted tcp:127.0.0.1:37881
+2026/11/25 04:41:57.540604 [Debug] [3052529243] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:57.540721 [Info] [3052529243] proxy/trojan: tunneling request to tcp:127.0.0.1:37881 via 127.0.0.1:18083
+2026/11/25 04:41:57.541102 [Debug] [3052529243] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:57.581600 [Info] [2791552846] proxy/socks: TCP Connect request to tcp:127.0.0.1:35033
+2026/11/25 04:41:57.581624 [Info] [2791552846] app/dispatcher: default route for tcp:127.0.0.1:35033
+2026/11/25 04:41:57.581630 [Debug] [2791552846] transport/internet/splithttp: XMUX: creating xmuxClient because maxConnections was not hit, xmuxClients = 1
+2026/11/25 04:41:57.581640 [Info] [2791552846] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:18083, mode packet-up, HTTP version 1.1, host 127.0.0.1
+2026/11/25 04:41:57.581646 [Debug] [2791552846] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:57.581652 from tcp:127.0.0.1:45746 accepted tcp:127.0.0.1:35033
+2026/11/25 04:41:57.581793 [Info] [2791552846] proxy/trojan: tunneling request to tcp:127.0.0.1:35033 via 127.0.0.1:18083
+2026/11/25 04:41:57.581943 [Debug] [2791552846] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:57.606592 [Info] [132117076] proxy/socks: TCP Connect request to tcp:127.0.0.1:35033
+2026/11/25 04:41:57.606610 [Info] [132117076] app/dispatcher: default route for tcp:127.0.0.1:35033
+2026/11/25 04:41:57.606615 [Debug] [132117076] transport/internet/splithttp: XMUX: creating xmuxClient because maxConnections was not hit, xmuxClients = 2
+2026/11/25 04:41:57.606618 [Info] [132117076] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:18083, mode packet-up, HTTP version 1.1, host 127.0.0.1
+2026/11/25 04:41:57.606625 from tcp:127.0.0.1:45752 accepted tcp:127.0.0.1:35033
+2026/11/25 04:41:57.606735 [Debug] [132117076] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:57.606887 [Info] [132117076] proxy/trojan: tunneling request to tcp:127.0.0.1:35033 via 127.0.0.1:18083
+2026/11/25 04:41:57.607102 [Debug] [132117076] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:58.607942 [Debug] [132117076] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:58.639041 [Debug] [132117076] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:59.248345 [Debug] [132117076] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:42:00.252724 [Debug] [132117076] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:42:04.689267 from tcp:127.0.0.1:59018 accepted tcp:127.0.0.1:35033
+2026/11/25 04:42:04.689305 [Info] [1967772917] proxy/socks: TCP Connect request to tcp:127.0.0.1:35033
+2026/11/25 04:42:04.689311 [Info] [1967772917] app/dispatcher: default route for tcp:127.0.0.1:35033
+2026/11/25 04:42:04.689318 [Info] [1967772917] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:18083, mode packet-up, HTTP version 1.1, host 127.0.0.1
+2026/11/25 04:42:04.689322 [Debug] [1967772917] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:42:04.689556 [Info] [1967772917] proxy/trojan: tunneling request to tcp:127.0.0.1:35033 via 127.0.0.1:18083
+2026/11/25 04:42:04.689753 [Debug] [1967772917] transport/internet: dialing to tcp:127.0.0.1:18083

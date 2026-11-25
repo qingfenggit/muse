@@ -1,0 +1,11 @@
+{
+  "hostname": "mygw-xhttp-53feb3cad9.ad.us.ci",
+  "origin_hostname": "mygw-xhttp-origin-53feb3cad9.ad.us.ci",
+  "origin_ip": "140.245.37.133",
+  "origin_port": 18083,
+  "script": "mygw-xhttp-53feb3cad9",
+  "dns_records_deleted": true,
+  "route_deleted": true,
+  "script_deleted": true,
+  "errors": []
+}

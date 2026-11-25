@@ -4,6 +4,7 @@ mod config;
 mod proxy;
 mod server;
 mod upstream;
+mod xhttp;
 
 use std::collections::HashSet;
 use std::io::Write;

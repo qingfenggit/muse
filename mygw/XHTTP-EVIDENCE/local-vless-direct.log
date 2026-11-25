@@ -1,0 +1,58 @@
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+A unified platform for anti-censorship.
+2026/11/25 04:41:13.264056 [Info] infra/conf/serial: Reading config: &{Name:/tmp/mygw-xhttp-e2e-2c70d30v/local-vless-direct.json Format:json}
+2026/11/25 04:41:13.266217 [Debug] app/log: Logger started
+2026/11/25 04:41:13.266235 [Info] app/dns: DNS: created localhost client
+2026/11/25 04:41:13.268649 [Debug] app/proxyman/inbound: creating stream worker on 127.0.0.1:38599
+2026/11/25 04:41:13.268909 [Info] transport/internet/tcp: listening tcp on 127.0.0.1:38599
+2026/11/25 04:41:13.268949 [Warning] core: Xray 26.11.9 started
+2026/11/25 04:41:13.302011 [Info] [3696455501] proxy/socks: Connection closed immediately, likely health check connection
+2026/11/25 04:41:13.302259 [Info] [822802375] proxy/socks: TCP Connect request to tcp:127.0.0.1:37881
+2026/11/25 04:41:13.302273 [Info] [822802375] app/dispatcher: default route for tcp:127.0.0.1:37881
+2026/11/25 04:41:13.302290 from tcp:127.0.0.1:47958 accepted tcp:127.0.0.1:37881
+2026/11/25 04:41:13.302367 [Debug] [822802375] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/11/25 04:41:13.302372 [Info] [822802375] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:18083, mode packet-up, HTTP version 1.1, host 127.0.0.1
+2026/11/25 04:41:13.302508 [Debug] [822802375] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:13.302660 [Info] [822802375] proxy/vless/outbound: tunneling request to tcp:127.0.0.1:37881 via 127.0.0.1:18083
+2026/11/25 04:41:13.302974 [Debug] [822802375] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:13.340030 [Info] [3300047952] proxy/socks: TCP Connect request to tcp:127.0.0.1:35033
+2026/11/25 04:41:13.340052 [Info] [3300047952] app/dispatcher: default route for tcp:127.0.0.1:35033
+2026/11/25 04:41:13.340067 [Debug] [3300047952] transport/internet/splithttp: XMUX: creating xmuxClient because maxConnections was not hit, xmuxClients = 1
+2026/11/25 04:41:13.340071 [Info] [3300047952] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:18083, mode packet-up, HTTP version 1.1, host 127.0.0.1
+2026/11/25 04:41:13.340098 from tcp:127.0.0.1:47960 accepted tcp:127.0.0.1:35033
+2026/11/25 04:41:13.340242 [Debug] [3300047952] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:13.340356 [Info] [3300047952] proxy/vless/outbound: tunneling request to tcp:127.0.0.1:35033 via 127.0.0.1:18083
+2026/11/25 04:41:13.340542 [Debug] [3300047952] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:13.351806 [Info] [13247510] proxy/socks: TCP Connect request to tcp:127.0.0.1:35033
+2026/11/25 04:41:13.351835 [Info] [13247510] app/dispatcher: default route for tcp:127.0.0.1:35033
+2026/11/25 04:41:13.351841 [Debug] [13247510] transport/internet/splithttp: XMUX: creating xmuxClient because maxConnections was not hit, xmuxClients = 2
+2026/11/25 04:41:13.351851 [Info] [13247510] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:18083, mode packet-up, HTTP version 1.1, host 127.0.0.1
+2026/11/25 04:41:13.351867 from tcp:127.0.0.1:47964 accepted tcp:127.0.0.1:35033
+2026/11/25 04:41:13.352004 [Debug] [13247510] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:13.352180 [Info] [13247510] proxy/vless/outbound: tunneling request to tcp:127.0.0.1:35033 via 127.0.0.1:18083
+2026/11/25 04:41:13.352369 [Debug] [13247510] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:14.353164 [Debug] [13247510] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:14.414599 [Debug] [13247510] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:15.115774 [Debug] [13247510] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:17.218680 [Debug] [13247510] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:17.371459 [Debug] [13247510] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:18.223809 [Debug] [13247510] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:18.284904 [Debug] [13247510] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:18.376463 [Debug] [13247510] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:19.197608 [Debug] [13247510] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:19.379477 [Debug] [13247510] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:20.496556 [Info] [3629286324] proxy/socks: TCP Connect request to tcp:127.0.0.1:35033
+2026/11/25 04:41:20.496582 [Info] [3629286324] app/dispatcher: default route for tcp:127.0.0.1:35033
+2026/11/25 04:41:20.496619 from tcp:127.0.0.1:47978 accepted tcp:127.0.0.1:35033
+2026/11/25 04:41:20.496588 [Info] [3629286324] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:18083, mode packet-up, HTTP version 1.1, host 127.0.0.1
+2026/11/25 04:41:20.496668 [Debug] [3629286324] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:20.497001 [Info] [3629286324] proxy/vless/outbound: tunneling request to tcp:127.0.0.1:35033 via 127.0.0.1:18083
+2026/11/25 04:41:20.497181 [Debug] [3629286324] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:20.514269 [Info] [1913716022] proxy/socks: TCP Connect request to tcp:api.ipify.org:443
+2026/11/25 04:41:20.514293 [Info] [1913716022] app/dispatcher: default route for tcp:api.ipify.org:443
+2026/11/25 04:41:20.514297 [Info] [1913716022] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:18083, mode packet-up, HTTP version 1.1, host 127.0.0.1
+2026/11/25 04:41:20.514306 from tcp:127.0.0.1:47986 accepted tcp:api.ipify.org:443
+2026/11/25 04:41:20.514434 [Debug] [1913716022] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:20.514559 [Info] [1913716022] proxy/vless/outbound: tunneling request to tcp:api.ipify.org:443 via 127.0.0.1:18083
+2026/11/25 04:41:20.516356 [Debug] [1913716022] transport/internet: dialing to tcp:127.0.0.1:18083
+2026/11/25 04:41:20.831031 [Debug] app/log: Logger closing

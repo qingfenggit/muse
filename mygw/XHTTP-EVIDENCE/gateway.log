@@ -1,0 +1,125 @@
+INFO mygw::server listening addr=0.0.0.0:18083
+INFO mygw::xhttp XHTTP enabled path=/xhttp mode=packet-up http=1.1,2
+DEBUG mygw::xhttp peer=127.0.0.1:36012 HTTP connection ended kind=InvalidData
+INFO mygw::xhttp peer=127.0.0.1:36020 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:37881 route=Direct
+INFO mygw::xhttp peer=127.0.0.1:36032 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:35033 route=Direct
+INFO mygw::xhttp peer=127.0.0.1:36054 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:35033 route=Direct
+DEBUG mygw::xhttp peer=127.0.0.1:36020 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=127.0.0.1:36184 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:35033 route=Direct
+INFO mygw::xhttp peer=127.0.0.1:36194 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=api.ipify.org:443 route=Direct
+INFO mygw::xhttp peer=127.0.0.1:36222 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:37881 route=Http
+INFO mygw::xhttp peer=127.0.0.1:36254 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:35033 route=Http
+INFO mygw::xhttp peer=127.0.0.1:36268 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:35033 route=Http
+DEBUG mygw::xhttp peer=127.0.0.1:36222 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=127.0.0.1:59050 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:35033 route=Http
+INFO mygw::xhttp peer=127.0.0.1:59074 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:37881 route=Socks5
+INFO mygw::xhttp peer=127.0.0.1:59094 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:35033 route=Socks5
+INFO mygw::xhttp peer=127.0.0.1:59112 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:35033 route=Socks5
+DEBUG mygw::xhttp peer=127.0.0.1:59074 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=127.0.0.1:59074 XHTTP session ended kind=ConnectionAborted
+INFO mygw::xhttp peer=127.0.0.1:52192 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:35033 route=Socks5
+INFO mygw::xhttp peer=127.0.0.1:52212 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.2:37881 route=ProxyIp
+INFO mygw::xhttp peer=127.0.0.1:52224 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.2:35033 route=ProxyIp
+INFO mygw::xhttp peer=127.0.0.1:52248 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.2:35033 route=ProxyIp
+DEBUG mygw::xhttp peer=127.0.0.1:52212 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=127.0.0.1:57260 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.2:35033 route=ProxyIp
+INFO mygw::xhttp peer=127.0.0.1:57270 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:37881 route=Direct
+INFO mygw::xhttp peer=127.0.0.1:57304 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:35033 route=Direct
+INFO mygw::xhttp peer=127.0.0.1:57326 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:35033 route=Direct
+DEBUG mygw::xhttp peer=127.0.0.1:57270 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=127.0.0.1:57270 XHTTP session ended kind=ConnectionAborted
+INFO mygw::xhttp peer=127.0.0.1:57486 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:35033 route=Direct
+INFO mygw::xhttp peer=127.0.0.1:57492 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=api.ipify.org:443 route=Direct
+INFO mygw::xhttp peer=127.0.0.1:57530 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:37881 route=Http
+INFO mygw::xhttp peer=127.0.0.1:57552 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:35033 route=Http
+INFO mygw::xhttp peer=127.0.0.1:57568 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:35033 route=Http
+DEBUG mygw::xhttp peer=127.0.0.1:57530 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=127.0.0.1:57530 XHTTP session ended kind=ConnectionAborted
+INFO mygw::xhttp peer=127.0.0.1:32960 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:35033 route=Http
+INFO mygw::xhttp peer=127.0.0.1:32982 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:37881 route=Socks5
+INFO mygw::xhttp peer=127.0.0.1:33000 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:35033 route=Socks5
+INFO mygw::xhttp peer=127.0.0.1:33024 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:35033 route=Socks5
+DEBUG mygw::xhttp peer=127.0.0.1:32982 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=127.0.0.1:32982 XHTTP session ended kind=ConnectionAborted
+INFO mygw::xhttp peer=127.0.0.1:56494 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:35033 route=Socks5
+INFO mygw::xhttp peer=127.0.0.1:56510 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.2:37881 route=ProxyIp
+INFO mygw::xhttp peer=127.0.0.1:56542 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.2:35033 route=ProxyIp
+INFO mygw::xhttp peer=127.0.0.1:56566 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.2:35033 route=ProxyIp
+DEBUG mygw::xhttp peer=127.0.0.1:56510 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=127.0.0.1:56510 XHTTP session ended kind=ConnectionAborted
+INFO mygw::xhttp peer=127.0.0.1:43410 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.2:35033 route=ProxyIp
+INFO mygw::xhttp peer=172.71.81.247:9815 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:37881 route=Direct
+INFO mygw::xhttp peer=172.70.142.71:13098 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:35033 route=Direct
+INFO mygw::xhttp peer=172.71.124.101:12462 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:35033 route=Direct
+DEBUG mygw::xhttp peer=172.71.81.247:9815 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=172.71.81.247:9815 XHTTP session ended kind=ConnectionAborted
+INFO mygw::xhttp peer=172.70.142.71:13099 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:35033 route=Direct
+INFO mygw::xhttp peer=172.71.81.247:9809 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=api.ipify.org:443 route=Direct
+DEBUG mygw::xhttp peer=172.71.81.247:9809 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=162.158.88.8:12689 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:37881 route=Http
+INFO mygw::xhttp peer=172.69.176.159:11968 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:35033 route=Http
+INFO mygw::xhttp peer=172.70.208.152:14057 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:35033 route=Http
+DEBUG mygw::xhttp peer=162.158.88.8:12689 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=162.158.88.8:12686 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:35033 route=Http
+INFO mygw::xhttp peer=162.158.108.82:13390 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:37881 route=Socks5
+INFO mygw::xhttp peer=104.22.224.34:13939 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:35033 route=Socks5
+INFO mygw::xhttp peer=162.158.88.8:12686 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:35033 route=Socks5
+DEBUG mygw::xhttp peer=162.158.108.82:13390 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=172.71.124.100:11491 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=172.71.124.101:12462 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=172.70.142.71:13098 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=172.70.142.71:13099 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=172.71.81.247:9816 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=172.69.176.159:11965 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=172.69.176.159:11968 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=162.158.88.9:11159 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.1:35033 route=Socks5
+INFO mygw::xhttp peer=104.23.175.142:13535 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.2:37881 route=ProxyIp
+INFO mygw::xhttp peer=162.158.162.113:12162 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.2:35033 route=ProxyIp
+INFO mygw::xhttp peer=162.158.163.162:10099 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.2:35033 route=ProxyIp
+DEBUG mygw::xhttp peer=104.23.175.142:13535 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=172.70.208.153:9905 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=172.70.208.152:14057 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=162.158.108.83:11899 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=104.22.224.34:13939 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=162.158.162.113:12158 transport=xhttp mode=packet-up protocol=VLESS auth=ok target=127.0.0.2:35033 route=ProxyIp
+INFO mygw::xhttp peer=162.158.108.83:9686 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:37881 route=Direct
+INFO mygw::xhttp peer=172.70.208.153:9400 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:35033 route=Direct
+INFO mygw::xhttp peer=172.71.81.248:12539 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:35033 route=Direct
+DEBUG mygw::xhttp peer=162.158.108.83:9686 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=162.158.108.83:9686 XHTTP session ended kind=ConnectionAborted
+DEBUG mygw::xhttp peer=162.158.88.8:12686 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=162.158.88.9:11159 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=104.23.175.142:13537 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=162.158.108.82:10800 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:35033 route=Direct
+INFO mygw::xhttp peer=172.70.208.152:13028 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=api.ipify.org:443 route=Direct
+DEBUG mygw::xhttp peer=162.158.163.162:10100 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=172.70.208.152:13028 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=162.158.162.113:12158 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:37881 route=Http
+INFO mygw::xhttp peer=104.22.224.34:11007 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:35033 route=Http
+INFO mygw::xhttp peer=104.22.224.34:11007 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:35033 route=Http
+DEBUG mygw::xhttp peer=162.158.162.113:12158 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=162.158.163.162:10099 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=162.158.162.113:12162 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:35033 route=Http
+INFO mygw::xhttp peer=162.158.106.145:11443 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:37881 route=Socks5
+INFO mygw::xhttp peer=172.70.208.153:9400 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:35033 route=Socks5
+INFO mygw::xhttp peer=104.22.224.34:11007 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:35033 route=Socks5
+DEBUG mygw::xhttp peer=162.158.106.145:11443 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=162.158.106.145:11443 XHTTP session ended kind=ConnectionAborted
+DEBUG mygw::xhttp peer=172.71.81.247:13491 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=172.71.81.248:12543 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=172.71.81.248:12539 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=162.158.108.83:9693 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=162.158.108.82:10800 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=172.70.208.152:12107 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.1:35033 route=Socks5
+INFO mygw::xhttp peer=162.158.162.113:12162 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.2:37881 route=ProxyIp
+INFO mygw::xhttp peer=104.22.224.34:11002 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.2:35033 route=ProxyIp
+INFO mygw::xhttp peer=172.70.142.70:12359 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.2:35033 route=ProxyIp
+DEBUG mygw::xhttp peer=162.158.162.113:12162 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=162.158.162.113:12162 XHTTP session ended kind=ConnectionAborted
+DEBUG mygw::xhttp peer=162.158.106.145:11440 HTTP connection ended kind=Other
+INFO mygw::xhttp peer=172.70.142.71:10148 transport=xhttp mode=packet-up protocol=Trojan auth=ok target=127.0.0.2:35033 route=ProxyIp
+DEBUG mygw::xhttp peer=172.70.208.153:9400 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=172.70.208.152:12107 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=162.158.162.113:10617 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=104.22.224.34:11007 HTTP connection ended kind=Other
+DEBUG mygw::xhttp peer=104.22.224.34:11002 HTTP connection ended kind=Other

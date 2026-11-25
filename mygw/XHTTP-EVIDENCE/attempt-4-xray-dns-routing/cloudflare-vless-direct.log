@@ -1,0 +1,65 @@
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+A unified platform for anti-censorship.
+2026/11/25 04:20:38.109784 [Info] infra/conf/serial: Reading config: &{Name:/tmp/mygw-xhttp-e2e-fhiuk5ut/cloudflare-vless-direct.json Format:json}
+2026/11/25 04:20:38.111559 [Debug] app/log: Logger started
+2026/11/25 04:20:38.111585 [Info] app/dns: DNS: created UDP client initialized for 1.1.1.1:53
+2026/11/25 04:20:38.111688 [Debug] app/proxyman/inbound: creating stream worker on 127.0.0.1:39519
+2026/11/25 04:20:38.112064 [Info] transport/internet/tcp: listening tcp on 127.0.0.1:39519
+2026/11/25 04:20:38.112105 [Warning] core: Xray 26.11.9 started
+2026/11/25 04:20:38.145129 [Info] [994576229] proxy/socks: Connection closed immediately, likely health check connection
+2026/11/25 04:20:38.151195 [Info] [2029913413] proxy/socks: TCP Connect request to tcp:127.0.0.1:33963
+2026/11/25 04:20:38.151212 [Info] [2029913413] app/dispatcher: default route for tcp:127.0.0.1:33963
+2026/11/25 04:20:38.151216 [Debug] [2029913413] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/11/25 04:20:38.151316 from tcp:127.0.0.1:58490 accepted tcp:127.0.0.1:33963
+2026/11/25 04:20:38.152954 [Info] [2029913413] transport/internet/splithttp: XHTTP is dialing to tcp:beginner-novel-americas-cottages.trycloudflare.com:443, mode packet-up, HTTP version 2, host beginner-novel-americas-cottages.trycloudflare.com
+2026/11/25 04:20:38.153257 [Debug] app/dns: domain beginner-novel-americas-cottages.trycloudflare.com will use DNS in order: [UDP:1.1.1.1:53]
+2026/11/25 04:20:38.153266 [Info] app/dns: UDP:1.1.1.1:53 querying DNS for: beginner-novel-americas-cottages.trycloudflare.com.
+2026/11/25 04:20:38.153274 [Debug] transport/internet/udp: dispatch request to: udp:1.1.1.1:53
+2026/11/25 04:20:38.153277 [Info] transport/internet/udp: establishing new connection for udp:1.1.1.1:53
+2026/11/25 04:20:38.153280 [Info] app/dispatcher: default route for udp:1.1.1.1:53
+2026/11/25 04:20:38.153353 from DNS accepted udp:1.1.1.1:53
+2026/11/25 04:20:38.153385 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConnections was not hit, xmuxClients = 1
+2026/11/25 04:20:38.153399 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:beginner-novel-americas-cottages.trycloudflare.com:443, mode packet-up, HTTP version 2, host beginner-novel-americas-cottages.trycloudflare.com
+2026/11/25 04:20:38.153478 [Debug] app/dns: domain beginner-novel-americas-cottages.trycloudflare.com will use DNS in order: [UDP:1.1.1.1:53]
+2026/11/25 04:20:42.156448 [Info] app/dns: failed to lookup ip for domain beginner-novel-americas-cottages.trycloudflare.com at server UDP:1.1.1.1:53 in serial query mode > app/dns: record not found
+2026/11/25 04:20:42.156483 [Error] [2029913413] transport/internet: failed to resolve ip > app/dns: returning nil for domain beginner-novel-americas-cottages.trycloudflare.com > app/dns: record not found
+2026/11/25 04:20:42.156487 [Debug] [2029913413] transport/internet: dialing to tcp:beginner-novel-americas-cottages.trycloudflare.com:443
+2026/11/25 04:20:42.156490 [Info] app/dns: failed to lookup ip for domain beginner-novel-americas-cottages.trycloudflare.com at server UDP:1.1.1.1:53 in serial query mode > app/dns: record not found
+2026/11/25 04:20:42.156495 [Error] transport/internet: failed to resolve ip > app/dns: returning nil for domain beginner-novel-americas-cottages.trycloudflare.com > app/dns: record not found
+2026/11/25 04:20:42.156497 [Debug] transport/internet: dialing to tcp:beginner-novel-americas-cottages.trycloudflare.com:443
+2026/11/25 04:20:42.180134 [Info] proxy/vless/outbound: tunneling request to udp:1.1.1.1:53 via beginner-novel-americas-cottages.trycloudflare.com:443
+2026/11/25 04:20:42.181395 [Info] [2029913413] proxy/vless/outbound: tunneling request to tcp:127.0.0.1:33963 via beginner-novel-americas-cottages.trycloudflare.com:443
+2026/11/25 04:20:42.412876 [Info] [3643621985] proxy/socks: TCP Connect request to tcp:127.0.0.1:33963
+2026/11/25 04:20:42.412901 [Info] [3643621985] app/dispatcher: default route for tcp:127.0.0.1:33963
+2026/11/25 04:20:42.412921 [Debug] [3643621985] transport/internet/splithttp: XMUX: creating xmuxClient because maxConnections was not hit, xmuxClients = 2
+2026/11/25 04:20:42.412926 [Info] [3643621985] transport/internet/splithttp: XHTTP is dialing to tcp:beginner-novel-americas-cottages.trycloudflare.com:443, mode packet-up, HTTP version 2, host beginner-novel-americas-cottages.trycloudflare.com
+2026/11/25 04:20:42.412936 from tcp:127.0.0.1:55678 accepted tcp:127.0.0.1:33963
+2026/11/25 04:20:42.413108 [Debug] app/dns: domain beginner-novel-americas-cottages.trycloudflare.com will use DNS in order: [UDP:1.1.1.1:53]
+2026/11/25 04:20:42.413120 [Info] app/dns: UDP:1.1.1.1:53 querying DNS for: beginner-novel-americas-cottages.trycloudflare.com.
+2026/11/25 04:20:42.413125 [Debug] transport/internet/udp: dispatch request to: udp:1.1.1.1:53
+2026/11/25 04:20:42.436198 [Info] transport/internet/splithttp: unexpected status 520
+2026/11/25 04:20:42.436464 [Info] transport/internet/udp: failed to handle UDP input > io: read/write on closed pipe
+2026/11/25 04:20:46.415311 [Info] app/dns: failed to lookup ip for domain beginner-novel-americas-cottages.trycloudflare.com at server UDP:1.1.1.1:53 in serial query mode > app/dns: record not found
+2026/11/25 04:20:46.415347 [Error] [3643621985] transport/internet: failed to resolve ip > app/dns: returning nil for domain beginner-novel-americas-cottages.trycloudflare.com > app/dns: record not found
+2026/11/25 04:20:46.415351 [Debug] [3643621985] transport/internet: dialing to tcp:beginner-novel-americas-cottages.trycloudflare.com:443
+2026/11/25 04:20:46.430778 [Info] [3643621985] proxy/vless/outbound: tunneling request to tcp:127.0.0.1:33963 via beginner-novel-americas-cottages.trycloudflare.com:443
+2026/11/25 04:20:46.778067 [Info] [1696408557] proxy/socks: TCP Connect request to tcp:127.0.0.1:33963
+2026/11/25 04:20:46.778091 [Info] [1696408557] app/dispatcher: default route for tcp:127.0.0.1:33963
+2026/11/25 04:20:46.778097 [Info] [1696408557] transport/internet/splithttp: XHTTP is dialing to tcp:beginner-novel-americas-cottages.trycloudflare.com:443, mode packet-up, HTTP version 2, host beginner-novel-americas-cottages.trycloudflare.com
+2026/11/25 04:20:46.778179 from tcp:127.0.0.1:55684 accepted tcp:127.0.0.1:33963
+2026/11/25 04:20:46.778221 [Info] [1696408557] proxy/vless/outbound: tunneling request to tcp:127.0.0.1:33963 via beginner-novel-americas-cottages.trycloudflare.com:443
+2026/11/25 04:20:47.041411 [Info] [3922956614] proxy/socks: TCP Connect request to tcp:api.ipify.org:443
+2026/11/25 04:20:47.041433 from tcp:127.0.0.1:55696 accepted tcp:api.ipify.org:443
+2026/11/25 04:20:47.041440 [Info] [3922956614] app/dispatcher: default route for tcp:api.ipify.org:443
+2026/11/25 04:20:47.041455 [Info] [3922956614] transport/internet/splithttp: XHTTP is dialing to tcp:beginner-novel-americas-cottages.trycloudflare.com:443, mode packet-up, HTTP version 2, host beginner-novel-americas-cottages.trycloudflare.com
+2026/11/25 04:20:47.041564 [Info] [3922956614] proxy/vless/outbound: tunneling request to tcp:api.ipify.org:443 via beginner-novel-americas-cottages.trycloudflare.com:443
+2026/11/25 04:21:03.052137 [Info] [350226301] proxy/socks: TCP Connect request to tcp:api.ipify.org:443
+2026/11/25 04:21:03.052163 [Info] [350226301] app/dispatcher: default route for tcp:api.ipify.org:443
+2026/11/25 04:21:03.052170 [Info] [350226301] transport/internet/splithttp: XHTTP is dialing to tcp:beginner-novel-americas-cottages.trycloudflare.com:443, mode packet-up, HTTP version 2, host beginner-novel-americas-cottages.trycloudflare.com
+2026/11/25 04:21:03.052201 from tcp:127.0.0.1:59884 accepted tcp:api.ipify.org:443
+2026/11/25 04:21:03.052392 [Info] [350226301] proxy/vless/outbound: tunneling request to tcp:api.ipify.org:443 via beginner-novel-americas-cottages.trycloudflare.com:443
+2026/11/25 04:21:19.063175 [Info] [1877426226] proxy/socks: TCP Connect request to tcp:api.ipify.org:443
+2026/11/25 04:21:19.063203 [Info] [1877426226] app/dispatcher: default route for tcp:api.ipify.org:443
+2026/11/25 04:21:19.063220 [Info] [1877426226] transport/internet/splithttp: XHTTP is dialing to tcp:beginner-novel-americas-cottages.trycloudflare.com:443, mode packet-up, HTTP version 2, host beginner-novel-americas-cottages.trycloudflare.com
+2026/11/25 04:21:19.063271 from tcp:127.0.0.1:35414 accepted tcp:api.ipify.org:443
+2026/11/25 04:21:19.063435 [Info] [1877426226] proxy/vless/outbound: tunneling request to tcp:api.ipify.org:443 via beginner-novel-americas-cottages.trycloudflare.com:443

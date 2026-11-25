@@ -1,0 +1,13 @@
+{
+  "checked_at_utc": "2026-11-25T04:44:36.694900+00:00",
+  "dns_record_counts": {
+    "mygw-xhttp-53feb3cad9.ad.us.ci": 0,
+    "mygw-xhttp-origin-53feb3cad9.ad.us.ci": 0
+  },
+  "matching_route_count": 0,
+  "worker_script_missing_http_404": true,
+  "passed": true,
+  "hk_action": "Read-only SSH curl to isolated development test origin http://140.245.37.133:18083/; no HK files or services changed",
+  "temporary_development_firewall_rules_remaining": 0,
+  "temporary_test_listeners_18083_2083_remaining": 0
+}

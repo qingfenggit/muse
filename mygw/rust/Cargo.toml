@@ -17,6 +17,12 @@ sha2 = "0.10"
 uuid = "1"
 http = "1"
 base64 = "0.22"
+hyper = { version = "1", features = ["http1", "http2", "server"] }
+hyper-util = { version = "0.1", features = ["server-auto", "tokio"] }
+http-body-util = "0.1"
+
+[dev-dependencies]
+hyper = { version = "1", features = ["client"] }
 
 [profile.release]
 opt-level = 3
