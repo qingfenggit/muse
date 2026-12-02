@@ -1,0 +1,57 @@
+--- /home/hatch/workspace/totp-vault-scaffold/src/auth.ts	2026-11-01 16:20:17.508397522 +0000
++++ /tmp/totp-gate-test/src/auth.ts	2026-11-02 07:21:22.246413416 +0000
+@@ -53,6 +53,7 @@
+ export interface SessionUser {
+   id: string;
+   email: string;
++  email_verified: boolean;
+   vault_salt_b64: string;
+ }
+ 
+@@ -61,12 +62,12 @@
+   if (!token) return null;
+   const hash = await sha256Hex(token);
+   const row = await env.DB.prepare(
+-    "SELECT s.user_id, s.expires_at, u.email, u.vault_salt FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?",
++    "SELECT s.user_id, s.expires_at, u.email, u.email_verified, u.vault_salt FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?",
+   )
+     .bind(hash)
+-    .first<{ user_id: string; expires_at: number; email: string; vault_salt: ArrayBuffer }>();
++    .first<{ user_id: string; expires_at: number; email: string; email_verified: number; vault_salt: ArrayBuffer }>();
+   if (!row || row.expires_at <= Date.now()) return null;
+-  return { id: row.user_id, email: row.email, vault_salt_b64: bytesToB64(new Uint8Array(row.vault_salt)) };
++  return { id: row.user_id, email: row.email, email_verified: row.email_verified === 1, vault_salt_b64: bytesToB64(new Uint8Array(row.vault_salt)) };
+ }
+ 
+ function json(body: unknown, status = 200, extraHeaders: Record<string, string> = {}): Response {
+@@ -215,12 +216,13 @@
+   if (path === "/api/auth/me" && request.method === "GET") {
+     const user = await requireSession(env, request);
+     if (!user) return json({ error: "unauthorized" }, 401);
+-    return json({ user_id: user.id, email: user.email, vault_salt: user.vault_salt_b64 });
++    return json({ user_id: user.id, email: user.email, email_verified: user.email_verified, vault_salt: user.vault_salt_b64 });
+   }
+ 
+   if (path === "/api/auth/change-password" && request.method === "POST") {
+     const user = await requireSession(env, request);
+     if (!user) return json({ error: "unauthorized" }, 401);
++    if (!user.email_verified) return json({ error: "email_not_verified" }, 403);
+     const body = (await request.json().catch(() => null)) as {
+       login_salt?: string; login_hash?: string; vault_salt?: string;
+       items?: { encrypted_blob: string; iv: string }[];
+--- /home/hatch/workspace/totp-vault-scaffold/src/vault.ts	2026-11-01 16:17:34.473398778 +0000
++++ /tmp/totp-gate-test/src/vault.ts	2026-11-02 07:21:22.246527577 +0000
+@@ -21,6 +21,13 @@
+ export async function handleVault(env: Env, request: Request, path: string): Promise<Response> {
+   const user = await requireSession(env, request);
+   if (!user) return json({ error: "unauthorized" }, 401);
++  // Write gate only: reads (GET /items) stay open so an unverified user is
++  // never locked out of ciphertext they already own. POST/PUT/DELETE/export
++  // all create or replace vault content, so they require verification.
++  // This gate needs no email-provider choice: the verification-link sender
++  // can be added later without touching this check.
++  const isWrite = request.method !== "GET";
++  if (isWrite && !user.email_verified) return json({ error: "email_not_verified" }, 403);
+ 
+   if (path === "/api/vault/items" && request.method === "GET") {
+     const rows = await env.DB.prepare(

@@ -1,0 +1,17 @@
+你是 totp-vault 项目的开发者。工作目录就是当前目录 /data/service/codex/totp-vault，不要改动其他项目。
+
+任务一：应用邮箱验证写门禁。项目根目录有 email-verified-gate.patch，内容以它为准，必要时按当前代码手动合并，不要照抄补丁里的 /tmp 绝对路径：
+- src/auth.ts：SessionUser 增加 email_verified: boolean；requireSession 查询并返回 u.email_verified（数据库里是 0/1，返回 ===1）；/api/auth/me 返回 email_verified；/api/auth/change-password 对未验证用户返回 403 email_not_verified。
+- src/vault.ts：非 GET 请求（POST 创建、PUT、DELETE、POST 导出）先查验证状态，未验证返回 403 email_not_verified；GET 读取保持开放。
+- 自注册用户默认 email_verified=0 不变。
+
+任务二：管理员开账号并直接标已验证：
+- 新增 POST /api/admin/users，用环境变量 ADMIN_TOKEN 保护：请求头 X-Admin-Token，用恒定时间比较；ADMIN_TOKEN 未配置时返回 403。不要把 ADMIN_TOKEN 写进代码、配置文件或前端。
+- 请求体与注册相同：email、login_salt、login_hash、vault_salt。这些值由用户在自己浏览器里本地派生后、通过线下渠道交给管理员，管理员永远不知道用户主密码。
+- 创建时 email_verified=1，返回 10 个一次性恢复码（与注册接口一致，服务端只存哈希）。
+- 在 README 里写清楚管理员开账号流程和 ADMIN_TOKEN 配置方法（wrangler secret put ADMIN_TOKEN），不要在 README 里放真实 token。
+
+不要改动已定决策：邮箱账号、恢复码重置会清空保险库、PBKDF2 600000 次。
+不要部署到生产，不要创建远程 D1/KV，不要改 wrangler.toml 里的占位 ID。
+
+完成标准：先装依赖（如果没有 Node 20+ 先装 Node 20+），然后 npm run typecheck 和 npm test 都必须通过，才算完成。最后在回复里列出改了哪些文件、每项验收命令的结果。

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOTP 保管箱</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<h1>TOTP 保管箱</h1>
+<nav id="nav" hidden><a href="/admin">管理</a></nav>
+<p class="muted">服务器只存密文。主密码、保管箱密钥、TOTP 密钥只在浏览器内存中出现，不写入 localStorage。</p>
+
+<section id="auth-section">
+  <h2>登录 / 注册</h2>
+  <label>邮箱 <input id="email" type="email" autocomplete="username"></label>
+  <label>主密码（至少 12 位） <input id="password" type="password" autocomplete="current-password"></label>
+  <button id="btn-login">登录</button>
+  <button id="btn-register">注册</button>
+  <button id="btn-recover">用恢复码重置（会清空保管箱）</button>
+  <p id="auth-msg" class="muted"></p>
+  <div id="recovery-box" class="warn" hidden>
+    <strong>请立即抄写恢复码，只显示一次：</strong>
+    <pre id="recovery-codes"></pre>
+    <p>主密码丢失且恢复码用尽时，数据在技术上无法恢复。</p>
+  </div>
+</section>
+
+<section id="unlock-section" hidden>
+  <h2>解锁保管箱</h2>
+  <p class="muted">会话仍在，但保管箱密钥已因自动锁定（5 分钟无操作）被清空。请重新输入主密码解锁。</p>
+  <label>主密码 <input id="unlock-password" type="password"></label>
+  <button id="btn-unlock">解锁</button>
+  <p id="unlock-msg" class="muted"></p>
+</section>
+
+<section id="vault-section" hidden>
+  <h2>保管箱</h2>
+  <label>搜索 <input id="search" placeholder="发行方 / 账号"></label>
+  <label><input id="hide-codes" type="checkbox"> 隐私模式（隐藏全部验证码）</label>
+  <div id="items"></div>
+  <h3>添加条目</h3>
+  <label>发行方 <input id="new-issuer" placeholder="例如 GitHub"></label>
+  <label>账号 <input id="new-account" placeholder="例如 user@example.com"></label>
+  <label>密钥（Base32）或 otpauth:// 链接 <input id="new-secret" placeholder="JBSWY3DPEHPK3PXP 或 otpauth://totp/..."></label>
+  <label>时间步长（秒，10–300）<input id="new-period" type="number" min="10" max="300" step="1" value="30" required></label>
+  <button id="btn-period-30" type="button">30 秒</button>
+  <button id="btn-period-60" type="button">60 秒</button>
+  <p class="muted">手动输入密钥时使用此步长；导入 otpauth:// 链接时采用链接中的 period，缺省为 30 秒。</p>
+  <button id="btn-add">添加</button>
+  <button id="btn-export">导出加密备份</button>
+  <button id="btn-logout">退出</button>
+  <p id="vault-msg" class="muted"></p>
+</section>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

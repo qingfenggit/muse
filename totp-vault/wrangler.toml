@@ -1,0 +1,35 @@
+# totp-vault — Cloudflare Workers scaffold (see README.md before first deploy)
+# Fill in database_id / kv id after `wrangler d1 create totp-vault` and
+# `wrangler kv namespace create BLOCKLIST`. Never commit real production ids
+# or secrets to a public repo.
+name = "totp-vault"
+main = "src/index.ts"
+compatibility_date = "2025-07-18"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "totp-vault"
+database_id = "d2fbb61b-fdb8-4ce1-9a43-d95216a40374"
+migrations_dir = "migrations"
+
+[[kv_namespaces]]
+binding = "BLOCKLIST"
+id = "db2461f7400b44e5a4cb69bc46302931"
+
+[durable_objects]
+bindings = [{ name = "LOGIN_LIMITER", class_name = "LoginLimiter" }]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LoginLimiter"]
+
+[[unsafe.bindings]]
+name = "RECOVERY_EDGE_LIMITER"
+type = "ratelimit"
+namespace_id = "632017"
+simple = { limit = 12, period = 60 }

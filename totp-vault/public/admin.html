@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>管理 — TOTP 保管箱</title>
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<div class="admin-shell" data-admin-ui="redesign-v1">
+<header class="topbar">
+  <a class="brand" href="/" aria-label="TOTP 保管箱首页"><span class="brand-mark" aria-hidden="true">T</span><span>TOTP 保管箱 <span class="brand-label">管理控制台</span></span></a>
+  <nav><a class="back-link" href="/">← 返回保管箱</a></nav>
+</header>
+<main>
+<div class="page-heading">
+  <div><p class="eyebrow">ADMIN CONSOLE</p><h1>账号与权限</h1><p class="muted">集中管理用户账号、邮箱验证与管理员权限。</p></div>
+  <span class="badge badge-neutral">管理员工作区</span>
+</div>
+
+<section id="status-section" class="session-card" aria-labelledby="session-title">
+  <span class="status-dot" aria-hidden="true"></span>
+  <div><h2 id="session-title">访问状态</h2>
+  <p id="status-msg" role="status" aria-live="polite">正在检查会话…</p>
+  <p id="status-hint" class="muted" hidden></p></div>
+  <a class="session-link" href="/">前往保管箱 →</a>
+</section>
+
+<div id="admin-section" hidden>
+  <section class="card users-card" aria-labelledby="users-title">
+  <div class="card-heading">
+    <div><p class="eyebrow">DIRECTORY</p><h2 id="users-title">用户列表 <span id="user-count" class="count">0</span></h2><p class="muted">查看账号状态并管理访问权限。</p></div>
+    <button id="btn-refresh" class="button-secondary" type="button">↻ 刷新列表</button>
+  </div>
+  <p id="list-msg" class="feedback" role="status" aria-live="polite"></p>
+  <div class="table-scroll" role="region" aria-label="用户列表，可横向滚动" tabindex="0">
+  <table id="users-table">
+    <caption class="sr-only">用户账号及权限管理</caption>
+    <thead>
+      <tr><th scope="col">ID</th><th scope="col">邮箱</th><th scope="col">邮箱状态</th><th scope="col">账号角色</th><th scope="col">创建时间</th><th scope="col">操作</th></tr>
+    </thead>
+    <tbody id="users-body"></tbody>
+  </table>
+  </div>
+  <p id="empty-state" class="empty-state" hidden>暂无用户账号，可在下方创建第一个账号。</p>
+  <div class="card-footer">仅显示账号基础信息，不展示盐、哈希或令牌。</div>
+  </section>
+
+  <section class="card create-card" aria-labelledby="create-title">
+  <div class="create-intro"><p class="eyebrow">NEW ACCOUNT</p><h2 id="create-title">新建账号</h2>
+  <p class="muted">为新用户准备一个保管箱。</p>
+  <div class="security-note"><strong>主密码仅在本地派生</strong><p>请通过线下渠道将主密码交给用户本人。创建后，请立即保存 10 个一次性恢复码。</p></div></div>
+  <div class="create-fields">
+  <div class="field-grid">
+  <label for="new-email">邮箱地址<input id="new-email" type="email" autocomplete="off" placeholder="name@example.com"></label>
+  <label for="new-password">主密码<input id="new-password" type="password" autocomplete="new-password" placeholder="至少 12 位" aria-describedby="password-hint"><span id="password-hint" class="field-hint">至少 12 位，请使用独立且安全的密码。</span></label>
+  </div>
+  <div class="create-actions"><button id="btn-create" type="button">创建账号</button><p id="create-msg" class="feedback" role="status" aria-live="polite"></p></div>
+  <div id="codes-box" class="recovery-box" role="region" aria-labelledby="codes-title" hidden>
+    <strong id="codes-title">请立即抄写这 10 个一次性恢复码，只显示一次</strong>
+    <pre id="codes"></pre>
+    <p>关闭本提示后将无法再次查看。主密码丢失且恢复码用尽时，数据在技术上无法恢复。</p>
+  </div>
+  </div>
+  </section>
+</div>
+<footer class="page-footer">TOTP 保管箱 <span>账号管理 · 权限控制</span></footer>
+</main>
+</div>
+
+<script type="module" src="/admin.js"></script>
+</body>
+</html>

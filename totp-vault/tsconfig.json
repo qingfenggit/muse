@@ -1,0 +1,1 @@
+{"compilerOptions":{"lib":["ES2022"],"module":"ESNext","moduleResolution":"bundler","noUncheckedIndexedAccess":true,"outDir":"dist","skipLibCheck":true,"strict":true,"target":"ES2022","types":["@cloudflare/workers-types/2023-07-01"]},"include":["src","test"]}
